@@ -1,0 +1,11 @@
+{
+  "name": "ip-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "지식재산권 사후관리 — 등록원부 변동 모니터링",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test/normalize.test.js"
+  }
+}
