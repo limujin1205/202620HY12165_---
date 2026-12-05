@@ -637,7 +637,7 @@ $("btn-space-next").onclick=()=>{S.spaceOk=true;save();refreshCenter();nav();go(
 // ================= 4. 업종 검토 =================
 let sample=null;
 // ▼ GitHub Pages 등 일반 브라우저에서 AI를 쓰려면 Cloudflare Worker 주소를 넣으세요 (예: "https://kic-ai.아이디.workers.dev")
-const AI_PROXY_URL="";
+const AI_PROXY_URL="https://kic-ai.baseball122931.workers.dev";
 const ENV={inClaude:!!window.claude,ai:"확인 중",dl:"확인 중"};
 function proxySample(input,opts={}){return fetch(AI_PROXY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:typeof input==="string"?input:input.map(m=>m.content).join("\n\n")})})
   .then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.detail||j.error||("HTTP "+r.status)),{code:j.error||"proxy_error"});opts.onText?.({text:j.text,delta:j.text});return{text:j.text||"",truncated:false}})}

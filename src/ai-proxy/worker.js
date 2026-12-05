@@ -4,6 +4,7 @@
 //   ANTHROPIC_API_KEY : (Secret) Claude Console에서 만든 API 키
 //   ALLOWED_ORIGINS   : (Text) 허용할 페이지 주소, 쉼표로 여러 개. 예) https://limujin1205.github.io
 //   MODEL             : (Text, 선택) 기본 claude-haiku-5-5
+//   ANTHROPIC_VERSION : (Text, 선택) 기본 2026-10-21 (Claude Console 예시와 같은 값)
 
 const MAX_PROMPT = 20000;   // 요청 1건 최대 글자 수
 const MAX_TOKENS = 1500;    // 응답 최대 토큰
@@ -37,7 +38,7 @@ export default {
       method: "POST",
       headers: {
         "x-api-key": env.ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
+        "anthropic-version": env.ANTHROPIC_VERSION || "2026-10-21",
         "content-type": "application/json",
       },
       body: JSON.stringify({

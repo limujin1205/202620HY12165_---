@@ -13,7 +13,7 @@ API 키를 페이지(Public 저장소)에 넣으면 누구나 볼 수 있어서,
 2. 이름 `kic-ai` → **Deploy** → **Edit code** → `worker.js` 내용을 전부 붙여넣기 → **Deploy**
 3. **Settings → Variables and Secrets**
    - `ANTHROPIC_API_KEY` — 종류 **Secret**, 값: Claude Console에서 만든 API 키
-   - `ALLOWED_ORIGINS` — 종류 **Text**, 값: `https://limujin1205.github.io`
+   - `ALLOWED_ORIGINS` — 종류 **Text**, 값: `https://kic-helper.baseball122931.workers.dev,https://limujin1205.github.io` (쉼표로 여러 개)
    - (선택) `MODEL` — 기본 `claude-haiku-5-5`
 4. Worker 주소 복사 (예: `https://kic-ai.아이디.workers.dev`)
 5. `src/prototype/index.html`에서 `const AI_PROXY_URL="";` 줄을 찾아 따옴표 안에 주소 붙여넣기 → 커밋
