@@ -177,7 +177,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 
 ## 📢 홍보 채널
 
-- 🎬 유튜브 쇼츠(30초 시연): https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan
+- 🎬 유튜브 쇼츠(30초 홍보영상): https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan
 - ✍️ 네이버 블로그(소개 글): https://blog.naver.com/eojinlee-/224506141083
 - 📁 홍보 전략·결과 기록: [`docs/promotion/`](docs/promotion/)
 
