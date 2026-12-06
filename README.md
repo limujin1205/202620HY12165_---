@@ -10,9 +10,6 @@
   <a href="https://limujin1205.github.io/202620HY12165_---/src/prototype/"><img src="docs/promotion/images/sandan-easy-cta-btn.png" width="520" alt="산단EASY 바로가기 →"></a>
 </p>
 
-<a href="https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan"><img src="https://img.shields.io/badge/30%EC%B4%88_%EC%88%8F%ED%8F%BC_%EC%98%81%EC%83%81-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="30초 숏폼 영상"></a>
-<a href="https://blog.naver.com/eojinlee-/224506141083"><img src="https://img.shields.io/badge/%EB%84%A4%EC%9D%B4%EB%B2%84_%EB%B8%94%EB%A1%9C%EA%B7%B8-03C75A?style=for-the-badge&logo=naver&logoColor=white" alt="네이버 블로그 홍보 글"></a>
-
 <br>
 
 <img src="https://img.shields.io/badge/version-v0.13-80d126?style=for-the-badge" alt="v0.13">
