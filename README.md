@@ -159,12 +159,12 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 
 ## 👥 팀원 소개
 
-| 이름 | GitHub ID | 비고 |
-| :--- | :--- | :--- |
-| 임유진 | [@limujin1205](https://github.com/limujin1205) | |
-| 김민정 | [@apricity57-del](https://github.com/apricity57-del) | |
-| 이어진 | [@LEEEOJ](https://github.com/LEEEOJ) | |
-| 이동구 | [@circlerm](https://github.com/circlerm) | |
+| GitHub ID | 비고 |
+| :--- | :--- |
+| [@limujin1205](https://github.com/limujin1205) | 팀장 |
+| [@apricity57-del](https://github.com/apricity57-del) | 팀원 |
+| [@LEEEOJ](https://github.com/LEEEOJ) | 팀원 |
+| [@circlerm](https://github.com/circlerm) | 팀원 |
 
 - **과목**: 인간-인공지능 서비스 협업설계 (202620HY12165)
 - **라이선스**: MIT License — 영업 비밀 및 사내 기밀 정보 일체 배제
