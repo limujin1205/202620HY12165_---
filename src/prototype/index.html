@@ -100,6 +100,10 @@ html{--fz:1}html.fz2{--fz:1.15}html.fz3{--fz:1.3}
 .a11y .lbl{font-size:calc(12.5px*var(--fz,1));color:var(--sub);margin-right:2px}
 .a11y button{padding:6px 11px;font-size:calc(13.5px*var(--fz,1))}
 .a11y button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:700}
+.fo-doc{color:#111}.fo-page{background:#fff;color:#111;border:1px solid #bbb;border-radius:6px;padding:16px 16px 10px;margin:12px 0;box-shadow:0 1px 4px #0001}
+.bld-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--brand-soft)}
+.bld-box table{width:100%;border-collapse:collapse;margin:6px 0;font-size:calc(13.5px*var(--fz,1))}.bld-box td,.bld-box th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.bld-box td.n,.bld-box th.n{text-align:right;white-space:nowrap}
+.bld-box .map{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0;font-size:calc(14px*var(--fz,1))}.bld-box .map b{font-weight:700}
 .easy-only{display:none}
 html.simple .easy-only{display:block}
 html.simple .adv{display:none!important}
@@ -143,7 +147,7 @@ html.simple .card{padding:20px}
 </div>
 <header>
   <div class="brand"><img src="data:image/webp;base64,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" alt=""><h1>산단EASY</h1></div>
-  <p>서울에서 산업단지나 지식산업센터에 새로 들어갈 계획인가요? 주소와 공간 용도, 업종을 함께 사전검토해 드려요. <span class="tag adv">v0.13 · 2026.12.06</span></p>
+  <p>서울에서 산업단지나 지식산업센터에 새로 들어갈 계획인가요? 주소와 공간 용도, 업종을 함께 사전검토해 드려요. <span class="tag adv">v0.15 · 2026.12.07</span></p>
   <div class="a11y" id="a11y-bar"><span class="lbl">글자 크기</span><button type="button" data-fz="1" aria-pressed="true">가</button><button type="button" data-fz="2" aria-pressed="false">가+</button><button type="button" data-fz="3" aria-pressed="false">가++</button><span class="lbl" style="margin-left:8px">보기</span><button type="button" id="btn-simple" aria-pressed="false">간편 모드</button></div>
   <div class="note adv" id="env-bar" style="margin-top:6px"></div>
   <div class="btns" style="margin-top:8px" id="demo-bar"><span class="note" style="margin:0;align-self:center">시연용 예시:</span><button type="button" data-demo="sw">SW 기업 (비제조)</button><button type="button" data-demo="soju">소주 양조 (제조)</button><button type="button" id="btn-reset">처음부터</button></div>
@@ -179,6 +183,8 @@ html.simple .card{padding:20px}
     <p class="lead">지금은 <b style="color:var(--ink)">서울</b> 주소만 검토해요. 주소로 산업단지 안인지 밖인지를 먼저 확인해요.</p>
     <label>주소 <span class="opt">(도로명 또는 지번)</span></label>
     <input id="p-addr" placeholder="예: 금천구 가산동 60-5 (서울은 생략해도 돼요)">
+    <div class="btns" style="margin-top:10px;align-items:center"><button type="button" id="btn-bld">📄 건축물대장 PDF로 자동 입력</button><input type="file" id="bld-file" accept="application/pdf,.pdf" hidden><span class="opt">정부24에서 발급한 집합건축물대장(전유부) PDF · 파일은 이 브라우저 안에서만 읽어요</span></div>
+    <div id="bld-result" hidden></div>
     <details id="kic-finder" style="margin-top:10px"><summary>지식산업센터라면 목록에서 주소 찾기 (서울 381곳)</summary>
       <div class="row">
         <div><label>구</label><select id="q-region"><option value="">서울 전체</option></select></div>
@@ -319,10 +325,11 @@ html.simple .card{padding:20px}
   <div class="card" id="fo-card" hidden>
     <p class="q" style="font-size:calc(16px*var(--fz,1))">② 팩토리온 입주계약 신청서 작성</p>
     
+    <p class="note" style="margin-top:0">DOCX는 공식 서식(별지 제25호 입주계약 신청서, 별지 제2호의2 사업계획서 1~5쪽, 개인정보 동의서) 순서로 채워져요. 공장배치도를 그렸다면 사업계획서 제5쪽에 들어가요.</p>
     <div class="info" id="fo-status"></div>
     <div id="fo-form"></div>
     <div id="fo-docs"></div>
-    <div class="btns"><button id="btn-fo-preview">신청서 미리보기</button><button class="pri" id="btn-fo-docx">신청서 작성본 DOCX 받기</button></div>
+    <div class="btns"><button id="btn-fo-preview">서식 미리보기</button><button class="pri" id="btn-fo-docx">신청서·사업계획서 DOCX 받기</button></div>
     <div id="fo-preview" hidden></div>
   </div>
   <div class="card" id="minwon-card" hidden></div>
@@ -380,6 +387,8 @@ html.simple .card{padding:20px}
 </main>
 <footer class="adv" style="max-width:820px;margin:-50px auto 40px;padding:0 12px"><details><summary>업데이트 내역</summary>
 <ul>
+<li><b>v0.15 (12.07)</b> 건축물대장 PDF 자동 입력: 정부24 발급 집합건축물대장(전유부) PDF를 브라우저 안에서 읽어 주소·호수·용도·전용면적과 제조시설(전유)·부대시설(공용 합계) 면적을 채움</li>
+<li><b>v0.14 (12.07)</b> DOCX를 공식 서식 그대로 작성: 별지 제25호 입주계약 신청서 + 별지 제2호의2 사업계획서(1~5쪽, 공장배치도 포함) + 개인정보 동의서. 산단공 작성예시 규칙 반영(건물만 임차 시 부지면적 미기재, 입주형태 체크, 배출시설 해당없음). 투자규모·공정 설명·용수/전력/연료 칸 추가</li>
 <li><b>v0.13 (12.06)</b> 시작 화면(산단EASY) 추가, 서비스 이름 통일, 글자 크기(가/가+/가++)·간편 모드(결론과 할 일만, 120 전화 연결) 추가</li>
 <li><b>v0.12 (12.05)</b> GitHub Pages에서도 AI 사용: Cloudflare Worker 프록시 연결(AI_PROXY_URL), 상단에 AI·파일 저장 사용 가능 여부 표시</li>
 <li><b>v0.11 (12.04)</b> 공장배치도 그리기 단계(박스 추가·이동·크기 조절, 면적 합계, 신청서 반영, PNG 저장), 신청서는 산업단지 안만 작성 (산단 밖은 관할 문의처 안내, 확인 필요는 산단 확인 후 작성)</li>
@@ -1043,11 +1052,12 @@ const FO=()=>{const f=readF(),u=readU(),ctr=S.center,v=id=>$(id)?.value||"";cons
  ["사업계획서","업체현황",false,[["a","대표자 생년월일",0,"a",v("x-birth")],["a","대표자 핸드폰번호",0,"a",v("x-mobile")],["fo-homepage","홈페이지 주소",0,"i"],["fo-ceo_email","대표자 E-mail",0,"i"],["fo-assets","회사 자산 (백만원)",0,"i"]]],
  ["사업계획서","생산제품현황",false,[["a","업종 / 생산품",1,"a",`${codes}${v("x-product")?" / "+v("x-product"):""}`],["a","원자재",0,"a",v("x-raw")]]],
  ["사업계획서","공장(기업)현황",false,[["fo-founded","설립연월일",0,"d"],["a","입주형태",1,"a",v("x-mode")],["fo-emp_mk","종업원 남·내국인 (명)",0,"n"],["fo-emp_mf","종업원 남·외국인 (명)",0,"n"],["fo-emp_fk","종업원 여·내국인 (명)",0,"n"],["fo-emp_ff","종업원 여·외국인 (명)",0,"n"],
-   ["a","건축면적 (제조시설 + 부대시설, ㎡)",0,"a",mfgA||subA?String(mfgA+subA):""],["fo-coverage","건폐율 (%)",0,"i"],["fo-far","용적률 (%)",0,"i"]]],
+   ["a","건축면적 (제조시설 + 부대시설, ㎡)",0,"a",mfgA||subA?String(mfgA+subA):""],["fo-coverage","건폐율 (%)",0,"i"],["fo-far","용적률 (%)",0,"i"],["fo-ceo_home","대표자 주소 (자택)",0,"i","","사업계획서 대표자 주소 칸 (개인사업자는 비워도 위 주소 사용)"],["fo-build_type","공장설립형태 (사업계획서)",0,"s",["기존 건물 입주","신규 건립 입주"]]]],
+  ["사업계획서","투자규모",false,[["fo-inv_own","자기자본 (백만원)",0,"n"],["fo-inv_debt","타인자본 (백만원)",0,"n"],["fo-inv_total","계 (백만원)",0,"n","","비우면 자기+타인으로 계산"],["fo-inv_foreign","외국인 투자금액 (천불)",0,"n"],["fo-inv_foreign_rate","외국인 투자비율 (%)",0,"n"]]],
  ["사업계획서","기타사항",false,[["a","공장보유구분",1,"a",v("x-mode")?(v("x-mode").startsWith("자가")?"자가":"임대"):""],["fo-scale","공장규모",1,"s",["","대기업","중기업","소기업"]],["fo-urban","도시형공장 여부",0,"s",["","무","유"]]]],
- ["사업계획서","공장건설계획 · 생산공정",true,[["fo-process","생산공정도 (한 줄에 공정 하나, 순서대로)",1,"t","","예: 원료 세척\n발효\n증류\n병입·포장"],["fo-prod_fac","생산시설 (한 줄에: 시설명 / 용량 / 수량)",1,"t","","예: 상압 증류기 / 200L / 2대"]]],
- ["사업계획서","배출시설 · 오염물질",true,[["fo-emit_fac","배출시설 (한 줄에: 시설명 / 용량 / 수량 / 배출 오염물질)",0,"t"],["fo-air","대기 등급·배출량 (ton/년)",0,"i","","없으면 '해당없음'"],["fo-water","수질 등급·배출량 (㎥/일)",0,"i","","없으면 '해당없음'"],["fo-noise","소음·진동",1,"s",["","무","유"]]]],
- ["사업계획서","용수 · 전력 · 연료 사용계획",true,[["fo-water_use","용수 (생활·공업, ton/일)",0,"i"],["fo-power","전력 (일반·자가발전, kW/일)",0,"i"],["fo-fuel","연료 (석유 ℓ/일, 가스 ㎥/일, 기타 ton/일)",0,"i"]]]
+ ["사업계획서","공장건설계획 · 생산공정",true,[["fo-process","생산공정도 (한 줄에 공정 하나, 순서대로)",1,"t","","예: 원료 세척\n발효\n증류\n병입·포장"],["fo-process_desc","생산공정 요약 설명 (공정마다 어떤 기계로 무슨 작업을 하는지)",0,"t","","예: 쌀을 세척·침지한 뒤 증자기로 고두밥을 찐다.\n누룩과 섞어 발효조에서 약 2주 발효한다."],["fo-prod_fac","생산시설 (한 줄에: 시설명 / 용량 / 수량 / 비고)",1,"t","","예: 상압 증류기 / 200L / 2대"]]],
+ ["사업계획서","배출시설 · 오염물질",true,[["fo-emit_fac","배출시설 (한 줄에: 시설명 / 용량 / 수량 / 오염물질 종류 / 배출량) — 없으면 '해당없음'",0,"t","","해당없음"],["fo-air","대기 등급·배출량 (ton/년)",0,"i","","없으면 '해당없음'"],["fo-water","수질 등급·배출량 (㎥/일)",0,"i","","없으면 '해당없음'"],["fo-noise","소음·진동",1,"s",["","무","유"]]]],
+ ["사업계획서","용수 · 전력 · 연료 사용계획",true,[["fo-w_life","생활용수 (톤/일)",0,"i","","생산공정 외 사용량"],["fo-w_ind","공업용수 (톤/일)",0,"i","","생산공정에 쓰는 용수"],["fo-p_grid","일반전력 (㎾/일)",0,"i"],["fo-p_self","자가발전 (㎾/일)",0,"i"],["fo-f_oil","석유 (ℓ/일)",0,"i"],["fo-f_gas","가스 (㎥/일)",0,"i"],["fo-f_etc","기타 연료 (톤/일)",0,"i"]]]
  ].filter(s=>!s[2]||isMfgCase())};
 const foVal=fd=>fd[3]==="a"?(fd[4]||""):($(fd[0])?.value||"");
 function renderFOForm(){const secs=FO();let html="",tab="";
@@ -1076,20 +1086,186 @@ function minwonHtml(){const m=isMfgCase();
   return `<p class="q" style="font-size:calc(16px*var(--fz,1))">팩토리온에서 이어질 민원</p><ol style="padding-left:20px">${li(now)}${li(next)}</ol><details><summary>나중에 필요할 수 있는 민원</summary><ul>${li(later)}</ul></details>`}
 // 유형별 구비서류 (팩토리온 신청 안내 8단계)
 const REQ_DOCS={"자가(분양)":["공장배치도","분양계약서 사본","사업자등록증","법인등기부등본 (해당 시)","부동산등기부등본"],"자가(양수도)":["공장배치도","매매계약서 사본","사업자등록증","법인등기부등본 (해당 시)","부동산등기부등본"],"자가(경매)":["공장배치도","낙찰대금 완납증명원","사업자등록증","법인등기부등본 (해당 시)","부동산등기부등본"],"임차":["공장배치도","임대차계약서 사본","사업자등록증","법인등기부등본 (해당 시)"]};
+// ================= 공식 서식 작성본 (별지 제25호 신청서 · 별지 제2호의2 사업계획서 · 개인정보 동의서) =================
+// 한국산업단지공단 작성예시(2. 신청서·동의서, 3-1. 제조업 사업계획서)의 칸 구성과 작성 요령을 따름
+const foGet=id=>($(id)?.value??FOSAVED[id]??"").toString().trim();
+const CK=(on,label)=>`${label}(${on?" √ ":"   "})`;
+const BOX=on=>on?"[√]":"[  ]";
+const nz=x=>x===""||x==null?"":x;
+const pngSize=async blob=>{const b=new Uint8Array(await blob.slice(16,24).arrayBuffer());const r=i=>(b[i]<<24|b[i+1]<<16|b[i+2]<<8|b[i+3])>>>0;return{w:r(0),h:r(4)}};
+const LAW25="■ 산업집적활성화 및 공장설립에 관한 법률 시행규칙 [별지 제25호서식] <개정 2024. 7. 10.>";
+const LAW22="■ 산업집적활성화 및 공장설립에 관한 법률 시행규칙 [별지 제2호의2서식] <개정 2024. 7. 10.>";
+function offData(){const f=readF(),u=readU(),ctr=S.center||{},mode=$("x-mode").value,rent=mode==="임차";
+  const mfg=$("x-mfgarea").value.trim(),sub=$("x-subarea").value.trim();
+  const bldg=u.area||(mfg||sub?String((+mfg||0)+(+sub||0)):"");const site=rent?"":$("x-site").value.trim();
+  const own=+foGet("fo-inv_own")||0,debt=+foGet("fo-inv_debt")||0;
+  return {f,u,ctr,mode,rent,mfg,sub,bldg,site,codes:(S.codes||[]).join(", "),
+    faddr:[ctr.addr,ctr.isKic&&ctr.name?ctr.name:"",u.unit].filter(Boolean).join(" "),
+    birth:$("x-birth").value.trim(),mobile:$("x-mobile").value.trim(),fax:$("x-fax").value.trim(),product:$("x-product").value.trim(),raw:$("x-raw").value.trim(),
+    ratio:site&&bldg?((+bldg)/(+site)*100).toFixed(1):"",
+    invTotal:foGet("fo-inv_total")||(own||debt?String(own+debt):""),mfgCase:isMfgCase()}}
+// 문서 모델: 페이지 배열, 블록 {k:"p",t,b,sz,al,after} | {k:"t",cols:[%],rows:[[{t,cs,rs,sh,b,al,sz}]]} | {k:"img",blob,w,h} | {k:"note",t}
+async function officialModel(){const D=offData(),{f,u,ctr}=D;
+  const C=(t,o={})=>Object.assign({t:t==null?"":String(t)},o),L=(t,o={})=>C(t,Object.assign({sh:true,al:"c"},o));
+  const pages=[];
+  // ---- 1. 산업단지입주 계약 신청(확인)서 ----
+  const tm=TENURE[D.mode]||"";
+  pages.push([
+    {k:"p",t:LAW25,sz:15,after:20},{k:"p",t:"팩토리온(www.factoryon.go.kr)에서도 신청할 수 있습니다.",sz:15,al:"r",after:120},
+    {k:"p",t:`산업단지입주  ${BOX(true)}계약  ${BOX(false)}계약변경  신청(확인)서`,b:true,sz:30,al:"c",after:80},
+    {k:"p",t:"※ 바탕색이 어두운 난은 신청인이 적지 않으며, [  ]에는 해당되는 곳에 √표를 합니다.          (앞쪽)",sz:15,after:60},
+    {k:"t",cols:[11,20,24,20,25],rows:[
+      [L("접수번호",{gray:1}),C("",{gray:1}),L("접수일",{gray:1}),C("",{gray:1,cs:2})],
+      [L("처리기간",{gray:1}),C("5일(「산업집적활성화 및 공장설립에 관한 법률 시행규칙」 제34조제2항에 따라 관계기관과 협의하는 경우에는 10일)",{gray:1,cs:4,sz:15})],
+      [L("신청인",{rs:3}),L("회사명"),C(`${f.name}${f.tel?`   (전화번호: ${f.tel})`:"   (전화번호:            )"}`,{cs:3})],
+      [L("대표자 성명"),C(f.ceo),L("생년월일\n(법인등록번호)"),C([D.birth,f.crn?`(${f.crn})`:""].filter(Boolean).join("\n"))],
+      [L("대표자 주소\n(법인 소재지)"),C(f.addr,{cs:3})],
+      [L("입주\n계약\n신청\n내용",{rs:7}),L("공장(사업장)\n소재지"),C(D.faddr,{cs:3})],
+      [L("입주형태"),C(["분양","임차","양도ㆍ양수","기타"].map(x=>`${BOX(tm===x)} ${x}`).join("     "),{cs:3})],
+      [L("회사명"),C(f.name),L("대표자 성명"),C(f.ceo)],
+      [L("업종 분류번호"),C(D.codes),L("첨단업종\n(적용범위)"),C(foGet("fo-hitech"))],
+      [L("생산품(서비스)"),C(D.product,{cs:3})],
+      [L("부지 면적(㎡)"),C(D.rent?"— (건물만 임차)":D.site),L(D.rent?"건축 면적(㎡)\n(임대차면적)":"건축 면적(㎡)\n(건물연면적)"),C(D.bldg)],
+      [L("제조시설 면적(㎡)"),C(D.mfg),L("부대시설 면적(㎡)"),C(D.sub)],
+      [L("기존\n공장",{rs:4}),L("회사명"),C(""),L("대표자"),C("")],
+      [L("소재지"),C("",{cs:3})],[L("업종 분류번호"),C("",{cs:3})],
+      [L("부지·제조·부대\n면적(㎡)"),C("",{cs:3})],
+      [L("계약 변경사항, 사유",{cs:2}),C("",{cs:3})]]},
+    {k:"p",t:"「산업집적활성화 및 공장설립에 관한 법률」 제38조제1항부터 제3항까지, 제38조의2제1항 및 같은 법 시행규칙 제34조ㆍ제35조에 따라 위와 같이 산업단지 입주계약(변경계약)을 신청합니다.",sz:17,after:80},
+    {k:"p",t:"년      월      일",al:"r",sz:18,after:40},
+    {k:"p",t:`신청인   ${f.name||""}   (서명 또는 인)`,al:"r",sz:18,after:60},
+    {k:"p",t:`관리기관(${ctr.authority||""}) 귀하`,b:true,sz:20,after:100},
+    {k:"t",cols:[100],rows:[[C("「산업집적활성화 및 공장설립에 관한 법률」 제38조제1항부터 제3항까지, 제38조의2제1항 및 같은 법 시행규칙 제34조ㆍ제35조에 따라 위와 같이 산업단지 입주계약(변경계약)을 확인합니다.\n\n년      월      일\n관리기관                    (직인)",{gray:1,sz:16})]]},
+    {k:"p",t:"(뒤쪽)",al:"r",sz:15,after:40,pb:true},
+    {k:"t",cols:[16,64,20],rows:[
+      [L("첨부서류"),C("1. 산업단지입주계약신청의 경우에는 별지 제2호의2서식의 사업계획서(임대사업자의 경우에는 임대사업계획서) 1부\n2. 변경계약신청의 경우에는 변경사항을 증명하는 서류와 변경사항에 대한 사업계획서 각 1부",{sz:16}),C("수수료\n없 음",{al:"c"})],
+      [L("처리 절차"),C("신청서 작성(신청인) → 접수 → 검토 → 결재 → 입주계약서 체결·입주확인서 발급\n처리기관: 관리기관 공장 담당 부서",{cs:2,sz:16})]]}
+  ]);
+  // ---- 2. 사업계획서 제1쪽 ----
+  pages.push([{k:"p",t:LAW22,sz:15,after:20},{k:"p",t:"(제1쪽)",al:"r",sz:15,after:900},
+    {k:"p",t:"사 업 계 획 서",b:true,sz:44,al:"c",after:300},{k:"p",t:"20      .      .      .",al:"c",sz:22,after:500},
+    {k:"t",cols:[30,70],rows:[[L("회사명"),C(f.name)],[L("신청인"),C(`${f.ceo||""}                    (서명 또는 인)`)]]}]);
+  // ---- 제2쪽 1. 사업개요 ----
+  const emp=(id)=>foGet(id)||"";const tenureP={"자가(분양)":"분양","자가(경매)":"경매","자가(양수도)":"양수","임차":"임대"}[D.mode]||"";
+  const isNew=(foGet("fo-build_type")||"기존 건물 입주")==="신규 건립 입주";const scale=foGet("fo-scale");
+  const P2rows=[
+    [L("업체\n현황",{rs:7}),L("회사",{rs:4}),L("명칭"),C(f.name,{cs:3})],
+    [L("주소"),C(f.crn?f.addr:D.faddr,{cs:3})],
+    [L("전화번호"),C(f.tel),L("팩스번호"),C(D.fax)],
+    [L("홈페이지 주소"),C(foGet("fo-homepage")),L("법인등록번호"),C(f.crn)],
+    [L("대표자",{rs:3}),L("성명"),C(f.ceo),L("이메일 주소"),C(foGet("fo-ceo_email"))],
+    [L("주소"),C(foGet("fo-ceo_home")||(f.crn?"":f.addr)),L("생년월일"),C(D.birth)],
+    [L("전화번호"),C(D.mobile),L("팩스번호"),C("")],
+    [L("생산\n제품\n현황",{rs:3}),L("업종(5단위)",{cs:2}),C(D.codes,{cs:3})],
+    [L("생산품명",{cs:2}),C(D.product,{cs:3})],[L("주 원자재",{cs:2}),C(D.raw,{cs:3})],
+    [L("공장\n현황",{rs:4}),L("공장 주소",{cs:2}),C(D.faddr,{cs:3})],
+    [L("형 태",{cs:2}),C(["분양","경매","양도","양수","임대"].map(x=>CK(tenureP===x,x)).join("  "),{cs:3})],
+    [L("용도지역",{cs:2}),C(foGet("fo-zoning"),{cs:3})],[L("지 목",{cs:2}),C(foGet("fo-jimok"),{cs:3})],
+    [L("공 장\n건설계획",{rs:4}),L("사업자등록번호",{cs:2}),C(f.brn,{cs:3})],
+    [L("착공 예정일",{cs:2}),C(foGet("fo-start_build"),{cs:3})],[L("준공 예정일 또는 준공일",{cs:2}),C(foGet("fo-end_build"),{cs:3})],[L("사업 시작일",{cs:2}),C(f.start,{cs:3})],
+    [L("공장의\n규 모",{rs:7}),L("종업원 수",{cs:2}),C(`국내: 남 ${emp("fo-emp_mk")||"  "}명 · 여 ${emp("fo-emp_fk")||"  "}명     국외: 남 ${emp("fo-emp_mf")||"  "}명 · 여 ${emp("fo-emp_ff")||"  "}명`,{cs:3})],
+    [L("용지 면적",{cs:2}),C(D.rent?"— (건물만 임차)":(D.site?`${D.site} ㎡`:"㎡"),{cs:3})],
+    [L("건축 면적",{cs:2}),C(`제조시설: ${D.mfg||"    "} ㎡\n부대시설: ${D.sub||"    "} ㎡`,{cs:3})],
+    [L("건축 면적/용지 면적",{cs:2}),C(D.ratio?`${D.ratio} %`:"",{cs:3})],
+    [L("기준공장 면적율",{cs:2}),C(foGet("fo-basis_rate")?`${foGet("fo-basis_rate")} %`:"%",{cs:3})],
+    [L("건폐율",{cs:2}),C(foGet("fo-coverage")?`${foGet("fo-coverage")} %`:"%",{cs:3})],[L("용적율",{cs:2}),C(foGet("fo-far")?`${foGet("fo-far")} %`:"%",{cs:3})],
+    [L("투자\n규모",{rs:5}),L("계",{cs:2}),C(`${D.invTotal||"      "} 백만원`,{cs:3})],
+    [L("자기자본",{cs:2}),C(`${foGet("fo-inv_own")||"      "} 백만원`,{cs:3})],[L("타인자본",{cs:2}),C(`${foGet("fo-inv_debt")||"      "} 백만원`,{cs:3})],
+    [L("외국인 투자금액",{cs:2}),C(`${foGet("fo-inv_foreign")||"      "} 천불`,{cs:3})],[L("외국인 투자비율",{cs:2}),C(`${foGet("fo-inv_foreign_rate")||"      "} %`,{cs:3})],
+    [L("공장보유 구분",{cs:2}),C(`${CK(!D.rent&&!!D.mode,"자가")}  ${CK(D.rent,"임차")}`),L("공장설립 형태"),C(`${CK(isNew,"신규 건립 입주")}\n${CK(!isNew,"기존 건물 입주")}`,{cs:2})],
+    [L("공장규모",{cs:2}),C(`${CK(scale==="대기업","대")}  ${CK(scale==="중기업","중")}  ${CK(scale==="소기업","소")}`,{cs:4})],
+    [L("기재요령",{cs:2}),C("1. 업종은 「통계법」 제22조제1항에 따른 한국표준산업분류상 세세분류(5단위)까지 적습니다.\n2. 건축면적은 공장설립일부터 4년 이내의 건설계획분을 포함하여 적습니다.\n3. 공장규모는 「중소기업기본법 시행령」 제8조 및 같은 법 시행령 별표 1에 따른 분류에 따라 적습니다.",{cs:4,sz:14})]];
+  pages.push([{k:"p",t:"(제2쪽)",al:"r",sz:15,after:40},{k:"p",t:"1. 사업개요",b:true,sz:22,after:80},{k:"t",cols:[9,9,17,24,17,24],rows:P2rows}]);
+  // ---- 제3쪽 2. 공장건설계획 · 3. 생산공정도 ----
+  if(!LY._loaded){lyLoad();LY._loaded=true}
+  const subUse={};LY.boxes.filter(b=>b.cat==="sub").forEach(b=>subUse[b.name]=(subUse[b.name]||0)+b.w*b.h);
+  const subRows=Object.entries(subUse).slice(0,5).map(([n,a])=>[C(`- ${n}`),C(D.rent?"":a.toFixed(1)),C(""),C(""),C(""),C(D.rent?"":a.toFixed(1))]);
+  while(subRows.length<3)subRows.push([C(subRows.length?"":"- 부대시설 세부용도"),C(""),C(""),C(""),C(""),C("")]);
+  const m0=D.rent?"":D.mfg,s0=D.rent?"":D.sub,t0=m0||s0?String(((+m0||0)+(+s0||0)).toFixed(1)).replace(/\.0$/,""):"";
+  const steps=foGet("fo-process").split("\n").map(s=>s.trim()).filter(Boolean);
+  pages.push([{k:"p",t:"(제3쪽)",al:"r",sz:15,after:40},{k:"p",t:"2. 공장건설계획",b:true,sz:22,after:60},
+    ...(D.rent?[{k:"note",t:"임차(전차)인은 공장건설계획을 작성하지 않아도 됩니다."}]:[]),
+    {k:"t",cols:[22,18,15,15,15,15],rows:[[L("구  분"),L("현  재(㎡)"),L("    년"),L("    년"),L("    년"),L("계")],
+      [L("제조시설"),C(m0),C(""),C(""),C(""),C(m0)],[L("부대시설"),C(s0),C(""),C(""),C(""),C(s0)],...subRows,[L("계"),C(t0),C(""),C(""),C(""),C(t0)]]},
+    {k:"p",t:"※ 작성요령 : 각 시설물에 대한 건축면적은 연면적을 적습니다.",sz:15,after:200},
+    {k:"p",t:"3. 생산공정도 해설",b:true,sz:22,after:60},
+    {k:"t",cols:[34,66],rows:[[L("생산공정도"),L("생산공정 요약 설명")],
+      [C(steps.length?steps.join("\n▼\n"):(D.mfgCase?"":"해당없음 (비제조업)"),{al:"c"}),C(foGet("fo-process_desc"))]]}]);
+  // ---- 제4쪽 4. 생산시설 · 5. 배출시설 · 6. 용수·전력·연료 ----
+  const split=t=>t.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.split("/").map(x=>x.trim()));
+  const pf=split(foGet("fo-prod_fac"));const pfRows=pf.map(a=>[C(a[0]),C(a[1]||""),C(a[2]||""),C(a.slice(3).join(" / "))]);
+  if(!pfRows.length&&!D.mfgCase)pfRows.push([C("해당없음 (비제조업)",{cs:4,al:"c"})]);while(pfRows.length<5)pfRows.push([C(""),C(""),C(""),C("")]);
+  const ef=foGet("fo-emit_fac");const none=!ef||/^해당\s*없음/.test(ef);
+  const efRows=none?[[C("해당없음",{cs:6,al:"c",b:true})]]:split(ef).map(a=>[C(a[0]),C(a[1]||""),C(a[2]||""),C(a[3]||""),C(a[4]||""),C(a.slice(5).join(" / "))]);
+  const noise=foGet("fo-noise");
+  pages.push([{k:"p",t:"(제4쪽)",al:"r",sz:15,after:40},{k:"p",t:"4. 생산시설 명세",b:true,sz:22,after:60},
+    {k:"t",cols:[34,26,14,26],rows:[[L("시설명"),L("용량\n(마력, kW, 용적㎥ 등)"),L("수량"),L("비고")],...pfRows]},
+    {k:"p",t:"",after:120},{k:"p",t:"5. 배출시설 명세",b:true,sz:22,after:60},
+    {k:"t",cols:[22,18,10,18,14,18],rows:[[L("시설명",{rs:2}),L("용량 및 규격\n(HPㆍ㎾ㆍ㎥)",{rs:2}),L("수량",{rs:2}),L("배출오염물질",{cs:2}),L("비  고",{rs:2})],[L("종류"),L("배출량")],...efRows,
+      [C(`대  기 (${/해당\s*없음/.test(foGet("fo-air"))||!foGet("fo-air")?"  ":foGet("fo-air")})종     수  질 (${/해당\s*없음/.test(foGet("fo-water"))||!foGet("fo-water")?"  ":foGet("fo-water")})종     소음ㆍ진동(${noise==="유"?"유":noise==="무"?"무":"유ㆍ무"})`,{cs:6})]]},
+    {k:"p",t:"※ 작성요령 : 「물환경보전법」, 「대기환경보전법」 또는 「소음ㆍ진동관리법」에 따른 배출시설을 적습니다.",sz:15,after:120},
+    {k:"p",t:"6. 용수ㆍ전력ㆍ연료의 사용계획",b:true,sz:22,after:60},
+    {k:"t",cols:[15,15,14,14,14,14,14],rows:[[L("용수(톤/일)",{cs:2}),L("전력(㎾/일)",{cs:2}),L("연료",{cs:3})],
+      [L("생활용수\n(상수도ㆍ지하수)",{sz:14}),L("공업용수\n(상수도ㆍ지하수)",{sz:14}),L("일반전력"),L("자가발전"),L("석유\n(ℓ/일)"),L("가스\n(㎥/일)"),L("기타\n(톤/일)")],
+      ["fo-w_life","fo-w_ind","fo-p_grid","fo-p_self","fo-f_oil","fo-f_gas","fo-f_etc"].map(id=>C(foGet(id),{al:"c"}))]}]);
+  // ---- 제5쪽 7. 공장배치도 ----
+  const p5=[{k:"p",t:"(제5쪽)",al:"r",sz:15,after:40},{k:"p",t:"7. 공장배치도",b:true,sz:22,after:80}];
+  if(LY.boxes.length){const blob=await layoutPng();const sz=await pngSize(blob);p5.push({k:"img",blob,w:sz.w,h:sz.h})}
+  else p5.push({k:"note",t:"6단계 '공장배치도 그리기'에서 그리면 이 자리에 들어가요."});
+  p5.push({k:"p",t:"※ 공장배치도 작성요령: 건축물의 용도 위주로 개략적으로 위치, 면적, 연도별 설치계획만을 표시합니다.",sz:15,after:40});
+  pages.push(p5);
+  // ---- 개인정보 수집·이용·제3자 제공 동의서 ----
+  const deny="※ 귀하께서는 개인정보 제공 및 활용에 거부할 권리가 있습니다.\n○ 다만, 산업단지 관리/지원 관련 안내를 못 받으실 수 있습니다.";
+  pages.push([{k:"p",t:"개인정보 수집ㆍ이용ㆍ제3자 제공 동의서",b:true,sz:30,al:"c",after:160},
+    {k:"p",t:"개인정보 보호법에 의거 귀하의 개인정보(입주계약, 공장설립완료신고 또는 사업개시신고 제출시 제공한 정보)를 아래와 같이 “수집ㆍ이용ㆍ제3자 제공”에 동의를 얻고자 합니다. 다음의 사항을 충분히 읽어 보신 후, 동의 여부를 체크, 서명하여 주시기 바랍니다.",sz:17,after:120},
+    {k:"p",t:"1. 개인정보의 수집 및 이용(필수)",b:true,sz:19,after:40},
+    {k:"t",cols:[30,40,30],rows:[[L("개인정보의 항목"),L("개인정보의 수집ㆍ이용 목적"),L("개인정보 이용기간 및 보유기간")],[C("민원인 성명, 휴대폰 번호"),C("민원처리의 안내, 만족도 조사, 설문조사, 기업지원 정보 제공"),C("당해 기업의 산업단지 입주 기간")],[C(deny,{cs:3,sz:15})]]},
+    {k:"p",t:"",after:60},{k:"p",t:"2. 개인정보의 제3자 제공(필수)",b:true,sz:19,after:40},
+    {k:"t",cols:[25,20,30,25],rows:[[L("제공받는 자"),L("개인정보의 항목"),L("개인정보 이용목적"),L("개인정보 이용 기간 및 보유기간")],
+      [C("고객만족도 및 청렴도 조사 대행사"),C("성명, 연락처(휴대폰 번호)"),C("민원처리의 안내, 만족도 조사, 설문조사, 기업지원 정보 제공"),C("당해 기업의 산업단지 입주 기간")],
+      [C("공장설립온라인지원시스템 유지보수업체"),C("상동"),C("공장설립온라인지원시스템 유지보수"),C("상동")],[C(deny,{cs:4,sz:15})]]},
+    {k:"p",t:"",after:60},{k:"p",t:"3. 선택적 개인정보 수집 및 이용내역",b:true,sz:19,after:40},
+    {k:"t",cols:[30,40,30],rows:[[L("개인정보의 항목"),L("개인정보의 수집ㆍ이용 목적"),L("개인정보 이용기간 및 보유기간")],[C("□ 민원인 이메일 주소\n□ 민원인 직급"),C("민원처리의 안내, 만족도 조사, 설문조사, 기업지원 정보 제공"),C("당해 기업의 산업단지 입주 기간")],[C(deny+"\n□ 동의함      □ 동의하지 않음",{cs:3,sz:15})]]},
+    {k:"p",t:"",after:80},
+    {k:"p",t:"본인은 본 “개인정보의 수집ㆍ이용ㆍ제3자 제공 동의서” 내용을 읽고 명확히 이해하였으며, 개인정보의 수집 및 이용에 동의합니다.",sz:17,after:160},
+    {k:"p",t:"20      .      .      .",al:"c",sz:19,after:120},
+    {k:"p",t:`회 사 명 :  ${f.name||""}`,al:"r",sz:19,after:40},{k:"p",t:`성    명 :  ${foGet("fo-applicant")||f.ceo||""}          (인 또는 서명)`,al:"r",sz:19,after:200},
+    {k:"p",t:"한국산업단지공단이사장 귀하",b:true,sz:21,after:40}]);
+  // ---- 함께 낼 구비서류 (안내) ----
+  const req=REQ_DOCS[D.mode];
+  pages.push([{k:"p",t:"[안내] 함께 낼 구비서류",b:true,sz:24,after:80},{k:"note",t:req?`입주형태: ${D.mode}`:"입주형태를 고르면 유형별 구비서류가 표시돼요."},
+    ...(req||[]).map((d,i)=>({k:"p",t:`${i+1}. ${d}`,sz:19,after:60})),
+    {k:"p",t:"",after:120},{k:"note",t:"이 작성본은 산단EASY가 입력 내용으로 만든 초안이에요. 서명·날인·날짜는 직접 적고, 제출 전에 관리기관의 최신 서식과 대조해 주세요. 실제 신청은 팩토리온(www.factoryon.go.kr)이나 관리기관 방문으로 해요."}]);
+  return pages}
 async function buildFODocx(){
-  const D=window.docx;if(!D)throw new Error("docx");const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType}=D;const font="맑은 고딕";
-  const P=(t,o={})=>new Paragraph({alignment:o.align,pageBreakBefore:!!o.pb,keepNext:!!o.kn,spacing:{after:o.after??100},children:[new TextRun({text:t,bold:o.bold,size:o.size||20,font,color:o.color})]});
-  const cell=(t,w,h,miss)=>new TableCell({width:{size:w,type:WidthType.PERCENTAGE},shading:h?{fill:"EEF2F8"}:undefined,children:String(t||"").split("\n").map(x=>new Paragraph({children:[new TextRun({text:x,bold:!!h,size:19,font,color:miss?"B26A00":undefined})]}))});
-  const kids=[P("산업단지 입주계약 신청 작성본",{bold:true,size:32,align:AlignmentType.CENTER,after:80}),P(`팩토리온(factoryon.go.kr) 입력용 · 관리기관: ${S.center.authority} · 작성일 ${new Date().toLocaleDateString("ko-KR")}`,{align:AlignmentType.CENTER,after:240,size:18}),P("* 표시는 필수 항목, '입력 필요'는 아직 비어 있는 칸이에요.",{size:17,after:200})];
-  let tab="";
-  for(const [t,name,,fields] of FO()){if(t!==tab){kids.push(P(`[${t}]`,{bold:true,size:26,after:120,pb:tab!==""}));tab=t}
-    kids.push(P(name,{bold:true,size:22,kn:true}));
-    kids.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:fields.map(fd=>{const val=String(foVal(fd)).trim();return new TableRow({children:[cell(fd[1]+(fd[2]?" *":""),34,true),cell(val||(fd[2]?"입력 필요":""),66,false,!val&&fd[2])]})})}));
-    kids.push(P("",{after:160}))}
-  const tn=$("x-mode").value;kids.push(P("[구비서류]",{bold:true,size:26,after:120}));
-  (REQ_DOCS[tn]||["입주형태를 고르면 유형별 구비서류가 표시돼요"]).forEach((d,i)=>kids.push(P(`${i+1}. ${d}`)));
-  return await Packer.toBlob(new Document({sections:[{properties:{page:{margin:{top:1000,bottom:1000,left:1000,right:1000}}},children:kids}]}));
+  const D=window.docx;if(!D)throw new Error("docx");
+  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType,ShadingType,VerticalAlign,TableLayoutType,ImageRun}=D;const font="맑은 고딕";
+  const AL={c:AlignmentType.CENTER,r:AlignmentType.RIGHT,l:AlignmentType.LEFT};const TW=10206;
+  const runs=(t,o)=>new TextRun({text:t,bold:!!o.b,size:o.sz||18,font});
+  const out=[];const pages=await officialModel();
+  for(let pi=0;pi<pages.length;pi++){let first=pi>0;
+    for(const bl of pages[pi]){const pb=first||!!bl.pb;first=false;
+      if(bl.k==="p"){out.push(new Paragraph({alignment:AL[bl.al]||AL.l,pageBreakBefore:pb,spacing:{after:bl.after??60},children:[runs(bl.t,bl)]}));continue}
+      if(bl.k==="note"){out.push(new Paragraph({pageBreakBefore:pb,spacing:{after:80},children:[new TextRun({text:"※ "+bl.t,size:17,font,color:"8A5A00"})]}));continue}
+      if(bl.k==="img"){const data=new Uint8Array(await bl.blob.arrayBuffer());const w=640,h=Math.round(bl.h*w/bl.w);
+        out.push(new Paragraph({alignment:AL.c,pageBreakBefore:pb,children:[new ImageRun({data,transformation:{width:w,height:Math.min(h,820)}})]}));continue}
+      if(bl.k==="t"){if(pb)out.push(new Paragraph({pageBreakBefore:true,spacing:{after:0},children:[]}));
+        out.push(new Table({width:{size:TW,type:WidthType.DXA},columnWidths:bl.cols.map(p=>Math.round(TW*p/100)),layout:TableLayoutType.FIXED,
+          rows:bl.rows.map(r=>new TableRow({children:r.map(c=>new TableCell({columnSpan:c.cs,rowSpan:c.rs,verticalAlign:VerticalAlign.CENTER,
+            margins:{top:50,bottom:50,left:90,right:90},shading:c.gray?{fill:"D9D9D9",type:ShadingType.CLEAR,color:"auto"}:c.sh?{fill:"F2F2F2",type:ShadingType.CLEAR,color:"auto"}:undefined,
+            children:String(c.t).split("\n").map(x=>new Paragraph({alignment:AL[c.al]||AL.l,children:[runs(x,{b:c.b,sz:c.sz||(c.sh?17:18)})]}))}))}))}))}}}
+  return await Packer.toBlob(new Document({styles:{default:{document:{run:{font}}}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:850,bottom:850,left:850,right:850}}},children:out}]}));
 }
+async function renderFOPreview(){collectFO();const pages=await officialModel();const urls=[];
+  const td=c=>`<td${c.cs?` colspan="${c.cs}"`:""}${c.rs?` rowspan="${c.rs}"`:""} style="border:1px solid #555;padding:4px 6px;vertical-align:middle;white-space:pre-wrap;text-align:${c.al==="c"?"center":c.al==="r"?"right":"left"};${c.gray?"background:#d9d9d9;":c.sh?"background:#f2f2f2;":""}${c.b?"font-weight:700;":""}font-size:calc(${(c.sz||(c.sh?17:18))/2*1.25}px*var(--fz,1))">${esc(c.t)}</td>`;
+  const html=pages.map(pg=>`<div class="fo-page">${pg.map(bl=>{
+    if(bl.k==="p")return bl.t?`<p style="margin:0 0 ${Math.round((bl.after??60)/20)}px;text-align:${bl.al==="c"?"center":bl.al==="r"?"right":"left"};${bl.b?"font-weight:700;":""}font-size:calc(${(bl.sz||18)/2*1.25}px*var(--fz,1));${bl.pb?"border-top:1px dashed #999;padding-top:10px;margin-top:14px;":""}">${esc(bl.t)}</p>`:"";
+    if(bl.k==="note")return `<p style="margin:4px 0 8px;color:#8a5a00;font-size:calc(12.5px*var(--fz,1))">※ ${esc(bl.t)}</p>`;
+    if(bl.k==="img"){const u=URL.createObjectURL(bl.blob);urls.push(u);return `<img src="${u}" alt="공장배치도" style="width:100%;height:auto;border:1px solid #ccc">`}
+    return `<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 6px"><colgroup>${bl.cols.map(p=>`<col style="width:${p}%">`).join("")}</colgroup>${bl.rows.map(r=>`<tr>${r.map(td).join("")}</tr>`).join("")}</table>`}).join("")}</div>`).join("");
+  (window.__foUrls||[]).forEach(u=>URL.revokeObjectURL(u));window.__foUrls=urls;
+  $("fo-preview").innerHTML=`<div class="fo-doc">${html}</div>`;$("fo-preview").hidden=false}
+
 
 function renderFactoryon(){renderFOStatus()}
 function renderFODocs(){const tn=$("x-mode").value;$("fo-docs").innerHTML=`<h3 style="font-size:calc(15px*var(--fz,1));margin:18px 0 4px">[구비서류] 탭</h3>`+(REQ_DOCS[tn]?`<p class="note" style="margin-top:0">${esc(tn)}</p><ol style="padding-left:20px;margin:4px 0">${REQ_DOCS[tn].map(d=>`<li>${esc(d)}</li>`).join("")}</ol>`:'<p class="note">①에서 입주형태를 고르면 표시돼요.</p>')}
@@ -1098,14 +1274,10 @@ $("fo-form").addEventListener("input",()=>{collectFO();renderFOStatus()});
 $("fo-form").addEventListener("change",()=>{collectFO();renderFOStatus()});
 const SAVE_MSG={declined:"저장을 취소했어요",rate_limited:"저장 창이 이미 열려 있어요. 잠시 뒤 다시 눌러 주세요",rejected_extension:"이 화면에서는 이 파일 형식을 저장할 수 없어요",extension_not_enabled:"이 화면에서는 이 파일 형식을 저장할 수 없어요",host_unavailable:"이 앱에서는 파일 저장이 안 돼요. 브라우저나 컴퓨터에서 열어 주세요",unavailable:"이 화면에서는 파일 저장이 안 돼요. 브라우저에서 열어 주세요"};
 const saveErr=(e,what)=>e?.code?(SAVE_MSG[e.code]||`저장하지 못했어요 (${e.code})`):`${what} 생성에 실패했어요${e?.message?" — "+e.message:""}`;
-function renderFOPreview(){collectFO();const tn=$("x-mode").value;let html="",tab="";
-  for(const [t,name,,fields] of FO()){if(t!==tab){html+=`<h3 style="font-size:calc(15px*var(--fz,1));margin:16px 0 4px">[${esc(t)}]</h3>`;tab=t}
-    html+=`<p style="font-weight:600;margin:10px 0 4px;font-size:calc(13.5px*var(--fz,1))">${esc(name)}</p><table style="width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fz,1))">${fields.map(fd=>{const v=String(foVal(fd)).trim();return`<tr><td style="border:1px solid var(--line);padding:5px 7px;background:var(--bg);width:36%">${esc(fd[1])}${fd[2]?" *":""}</td><td style="border:1px solid var(--line);padding:5px 7px;white-space:pre-wrap;${!v&&fd[2]?"color:var(--warn)":""}">${v?esc(v):fd[2]?"입력 필요":""}</td></tr>`}).join("")}</table>`}
-  html+=`<h3 style="font-size:calc(15px*var(--fz,1));margin:16px 0 4px">[구비서류]</h3>`+(REQ_DOCS[tn]?`<ol style="padding-left:20px">${REQ_DOCS[tn].map(d=>`<li>${esc(d)}</li>`).join("")}</ol>`:'<p class="note">입주형태를 고르면 표시돼요.</p>');
-  $("fo-preview").innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px"><p style="text-align:center;font-weight:700;font-size:calc(16px*var(--fz,1));margin:0">산업단지 입주계약 신청 작성본</p><p class="note" style="text-align:center;margin-top:2px">팩토리온 입력용 · ${esc(S.center.authority)}</p>${html}</div>`;$("fo-preview").hidden=false}
-$("btn-fo-preview").onclick=()=>{renderFOPreview();$("fo-preview").scrollIntoView({behavior:"smooth",block:"start"})};
+
+$("btn-fo-preview").onclick=async()=>{try{await renderFOPreview();$("fo-preview").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){toast("미리보기를 만들지 못했어요"+(e?.message?" — "+e.message:""))}};
 $("btn-fo-docx").onclick=async()=>{const f=readF();collectFO();
-  const b=$("btn-fo-docx");b.disabled=true;try{await saveBlob(await buildFODocx(),`산업단지입주계약_신청작성본_${f.name||"회사"}.docx`);toast("저장했어요")}
+  const b=$("btn-fo-docx");b.disabled=true;try{await saveBlob(await buildFODocx(),`산업단지입주계약_신청서_사업계획서_${f.name||"회사"}.docx`);toast("저장했어요")}
   catch(e){toast(saveErr(e,"작성본"))}b.disabled=false};
 $("x-mode").addEventListener("change",()=>{save();if(S.center?.status==="in"){collectFO();renderWrite()}});
 $("btn-xlsx").onclick=async()=>{const f=readF();if(!window.JSZip){toast("서식 도구를 불러오지 못했어요. 새로고침 후 다시 눌러 주세요");return}
@@ -1118,14 +1290,16 @@ const DEMOS={
   f:{ceo:"홍길동",brn:"000-00-00000",crn:"000000-0000000",addr:"서울특별시 금천구 가산디지털1로 (예시)",tel:"02-000-0000",start:"2027-03-15",equip:"서버 랙 2대"},
   x:{mode:"자가(분양)",birth:"1990.01.01",mobile:"010-0000-0000",fax:"",product:"ERP·수요예측 SaaS",raw:"",site:"30",mfgarea:"",subarea:"120"},
   layout:{area:"120",w:"12",boxes:[{name:"사무실",cat:"sub",x:0,y:0,w:7,h:6},{name:"서버실",cat:"sub",x:7,y:0,w:5,h:3},{name:"회의실",cat:"sub",x:7,y:3,w:5,h:3},{name:"휴게·화장실",cat:"sub",x:0,y:6,w:4,h:4}]},
-  fo:{"fo-member":"대표자","fo-est_type":"신설","fo-biz_div":"비제조업","fo-fez":"해당없음","fo-zoning":"준공업지역","fo-jimok":"공장용지","fo-base_factory":"없음","fo-product_desc":"제조기업 생산·재고 데이터를 분석해 수요를 예측하는 클라우드 소프트웨어","fo-founded":"2025-03-02","fo-emp_mk":"5","fo-emp_fk":"3","fo-scale":"소기업","fo-urban":"무"}},
+  fo:{"fo-member":"대표자","fo-est_type":"신설","fo-biz_div":"비제조업","fo-fez":"해당없음","fo-zoning":"준공업지역","fo-jimok":"공장용지","fo-base_factory":"없음","fo-product_desc":"제조기업 생산·재고 데이터를 분석해 수요를 예측하는 클라우드 소프트웨어","fo-founded":"2025-03-02","fo-emp_mk":"5","fo-emp_fk":"3","fo-scale":"소기업","fo-urban":"무","fo-inv_own":"80","fo-inv_debt":"40","fo-build_type":"기존 건물 입주","fo-homepage":"www.example.com"}},
  soju:{btype:"제조업",gu:"구로구",unit:"B동 102호",bld:"공장",area:"200",date:"2027-04-01",first:false,
   c:{name:"주식회사 예시양조",age:"0",biz:"쌀로 전통 소주를 증류해 생산하고 병입해 판매합니다",emp:"5",venture:false,sme:true,mfg:true,emit:false},codes:["11122"],
   f:{ceo:"김예시",brn:"000-00-00000",crn:"",addr:"서울특별시 구로구 디지털로 (예시)",tel:"02-000-0001",start:"2027-06-01",equip:"상압 증류기 2대, 발효조 4기"},
   x:{mode:"임차",birth:"1988.05.05",mobile:"010-0000-0001",fax:"",product:"증류식 소주",raw:"쌀, 누룩",site:"60",mfgarea:"114",subarea:"62"},
   layout:{area:"200",w:"20",boxes:[{name:"발효실",cat:"mfg",x:0,y:0,w:8,h:6},{name:"증류실",cat:"mfg",x:8,y:0,w:7,h:6},{name:"병입·포장",cat:"mfg",x:0,y:6,w:6,h:4},{name:"원료 창고",cat:"sub",x:15,y:0,w:5,h:5},{name:"사무실",cat:"sub",x:15,y:5,w:5,h:5},{name:"휴게·화장실",cat:"sub",x:6,y:6,w:3,h:4}]},
   fo:{"fo-member":"대표자","fo-est_type":"신설","fo-biz_div":"제조업","fo-fez":"해당없음","fo-zoning":"준공업지역","fo-jimok":"공장용지","fo-base_factory":"없음","fo-product_desc":"국산 쌀 100%로 빚어 상압 증류한 소주","fo-start_build":"2027-04-15","fo-end_build":"2027-05-31","fo-founded":"2027-01-02","fo-emp_mk":"3","fo-emp_fk":"2","fo-scale":"소기업","fo-urban":"무",
-   "fo-process":"원료(쌀) 세척·침지\n고두밥 찌기\n누룩 혼합·발효(약 2주)\n상압 증류\n숙성·여과\n병입·포장","fo-prod_fac":"상압 증류기 / 200L / 2대\n발효조 / 500L / 4기\n병입기 / 시간당 600병 / 1대","fo-emit_fac":"해당없음","fo-air":"해당없음","fo-water":"해당없음 (폐수 전량 위탁처리)","fo-noise":"무","fo-water_use":"생활 1 ton/일, 공업 3 ton/일","fo-power":"일반 150 kW/일","fo-fuel":"가스 20 ㎥/일"}}};
+   "fo-process":"원료(쌀) 세척·침지\n고두밥 찌기\n누룩 혼합·발효(약 2주)\n상압 증류\n숙성·여과\n병입·포장","fo-prod_fac":"상압 증류기 / 200L / 2대\n발효조 / 500L / 4기\n병입기 / 시간당 600병 / 1대","fo-emit_fac":"해당없음","fo-air":"해당없음","fo-water":"해당없음 (폐수 전량 위탁처리)","fo-noise":"무","fo-w_life":"1","fo-w_ind":"3","fo-p_grid":"150","fo-f_gas":"20",
+   "fo-process_desc":"쌀을 세척·침지한 뒤 증자기로 고두밥을 찐다.\n고두밥에 누룩을 섞어 발효조에서 약 2주간 발효한다.\n발효가 끝난 술덧을 상압 증류기로 증류해 원액을 얻는다.\n원액을 숙성·여과한 뒤 병입기로 병에 담고 포장해 출하한다.",
+   "fo-inv_own":"150","fo-inv_debt":"200","fo-build_type":"기존 건물 입주"}}};
 function loadDemo(k){const d=DEMOS[k];const kic=CENTERS.find(c=>c.sdic&&c.gu===d.gu);if(!kic){toast("예시 센터를 찾지 못했어요");return}
   const put=(p,o)=>{for(const key in o){const el=$(p+key);if(!el)continue;el.type==="checkbox"?el.checked=!!o[key]:el.value=o[key]}};
   S.btype=d.btype;S.place={addr:kic.addr,centerId:kic.id,cx:"in",complex:"sdic",zone:"산업시설구역"};S.bkind="kic";S.spaceOk=true;S.codes=[...d.codes];AIREC=null;
@@ -1201,6 +1375,67 @@ function renderLayoutStep(){if(!LY._loaded){lyLoad();LY._loaded=true}renderLayou
 // ================= 초기화 =================
 [...new Set(CENTERS.map(c=>c.region))].forEach(r=>$("q-region").insertAdjacentHTML("beforeend",`<option>${r}</option>`));
 $("demo-bar").addEventListener("click",e=>{const b=e.target.closest("[data-demo]");if(b)loadDemo(b.dataset.demo);if(e.target.closest("#btn-reset"))resetAll()});
+
+// ================= 건축물대장 PDF 자동 입력 =================
+// 건축물대장(집합, 전유부) PDF 텍스트 → 구조화. pages: [[{s,x,y,w}]]
+function bldRows(items){const rows=[];const its=items.filter(i=>i.s).sort((a,b)=>b.y-a.y||a.x-b.x);
+  for(const it of its){let r=rows.find(r=>Math.abs(r.y-it.y)<=2.6);if(!r){r={y:it.y,its:[]};rows.push(r)}r.its.push(it)}
+  return rows.map(r=>{r.its.sort((a,b)=>a.x-b.x);const toks=[];let cur="",px=null,cw=0;
+    let sp=false;for(const it of r.its){if(!it.s.trim()){sp=true;continue}const w=it.w/Math.max(1,it.s.length)||5;if(px!==null){const gap=it.x-px;if(gap>Math.max(cw,w)*2.2){toks.push(cur.trim());cur=""}else if(sp||gap>Math.max(cw,w)*0.25)cur+=" "}sp=false;cur+=it.s;px=it.x+it.w;cw=w}
+    if(cur.trim())toks.push(cur.trim());return{y:r.y,toks,txt:toks.join(" ")}}).sort((a,b)=>b.y-a.y)}
+function parseBld(pages){const out={title:"",name:"",ho:"",jibun:"",road:"",own:[],common:[]};const NUM=/^\d{1,6}(\.\d{1,4})?$/;
+  const rowOf=t=>{const i=t.toks.findIndex((x,k)=>k>0&&NUM.test(x.replace(/,/g,"")));if(i<2)return null;const fl=t.toks.find(x=>/층$/.test(x))||"";
+    return{floor:fl,use:t.toks[i-1],area:+t.toks[i].replace(/,/g,"")}};
+  pages.forEach((items,pi)=>{const R=bldRows(items);let sec=null;
+    R.forEach((r,k)=>{const c=r.txt.replace(/\s/g,"");
+      if(!out.title&&/^(집합|일반)건축물대장/.test(c))out.title=r.txt.replace(/\s+/g," ");
+      if(/^건물ID/.test(c)&&R[k+2]){const nm=R[k+2].toks;if(!out.name&&nm.length){out.name=nm[0];out.ho=nm.length>1?nm[nm.length-1]:""}}
+      if(/^대지위치/.test(c)){const a=R[k+1],b=R[k+2],d=R[k+3];const cand=[a,b,d].filter(Boolean);
+        const road=cand.flatMap(x=>x.toks).find(x=>/(로|길)\s?\d/.test(x));if(road&&!out.road)out.road=road.replace(/\s+/g," ");
+        const jb=cand.flatMap(x=>x.toks).find(x=>/^\d+(-\d+)?(\s?외\s?\d+\s?필지)?$/.test(x.replace(/\s/g,"")));const loc=cand[0]?.toks[0]||"";if(!out.jibun)out.jibun=[loc,jb].filter(Boolean).join(" ")}
+      if(/^전유부분/.test(c))sec="own";if(/^공용부분/.test(c))sec="common";if(/^변동사항|^이등\(초\)본|^그밖의기재사항/.test(c))sec=null;
+      if(!sec)return;if(!/^(주|부)\s/.test(r.txt))return;const x=rowOf(r);if(!x)return;
+      if(/구조$|^조$/.test(x.use)){const nb=R.filter(q=>q!==r&&Math.abs(q.y-r.y)<=9&&!/^(주|부)\s/.test(q.txt)&&!/구조?$|^조$/.test(q.txt)&&!/^-/.test(q.txt)).sort((a,b)=>b.y-a.y);if(nb.length)x.use=nb.map(q=>q.txt).join(" ")}
+      out[sec].push(x)})});
+  const sum=a=>Math.round(a.reduce((s,x)=>s+x.area,0)*10000)/10000;out.ownArea=sum(out.own);out.commonArea=sum(out.common);return out}
+
+let PDFJS=null;
+function loadPdfjs(){if(PDFJS)return PDFJS;PDFJS=new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const sc=document.createElement("script");
+  sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=()=>{const L=window.pdfjsLib;if(!L)return no(new Error("pdfjs"));L.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";ok(L)};
+  sc.onerror=()=>{PDFJS=null;no(new Error("PDF 읽기 도구를 불러오지 못했어요"))};document.head.appendChild(sc)});return PDFJS}
+async function readPdfItems(file){const L=await loadPdfjs();const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const pages=[];
+  for(let p=1;p<=Math.min(doc.numPages,6);p++){const c=await (await doc.getPage(p)).getTextContent();pages.push(c.items.map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width})))}return pages}
+const BLD_USE=u=>/공장/.test(u)?"공장":/업무|사무/.test(u)?"업무시설":/제1종\s?근린/.test(u)?"제1종 근린생활시설":/제2종\s?근린|근린/.test(u)?"제2종 근린생활시설":/창고/.test(u)?"창고시설":/기숙사/.test(u)?"기숙사":"기타";
+const fmtA=n=>String(Math.round(n*10000)/10000);
+let BLD=null;
+function renderBld(){const box=$("bld-result");if(!BLD){box.hidden=true;return}const B=BLD;box.hidden=false;
+  const pa=parseAddr(B.road||B.jibun);const use=B.own[0]?.use||"";
+  const rowsH=(a)=>a.map(r=>`<tr><td>${esc(r.floor)}</td><td>${esc(r.use)}</td><td class="n">${fmtA(r.area)}㎡</td></tr>`).join("");
+  box.innerHTML=`<div class="bld-box"><b>${esc(B.title||"건축물대장")}</b> · ${esc(B.name)} ${esc(B.ho)}${/^\d+$/.test(B.ho)?"호":""}
+    <div class="note" style="margin:2px 0 6px">${esc(B.road||B.jibun)}</div>
+    <table><tr><th>전유부분</th><th>용도</th><th class="n">면적</th></tr>${rowsH(B.own)}<tr><th colspan="2">공용부분</th><th></th></tr>${rowsH(B.common)}</table>
+    <div class="map"><span>동·호</span><b>${esc(B.ho?(B.ho+(/^\d+$/.test(B.ho)?"호":"")):"—")}</b><span>건축물대장 용도</span><b>${esc(BLD_USE(use))}${use&&BLD_USE(use)!==use?` (${esc(use)})`:""}</b>
+      <span>전용면적·제조시설 면적</span><b>${fmtA(B.ownArea)}㎡ (전유부분)</b><span>부대시설 면적</span><b>${fmtA(B.commonArea)}㎡ (공용부분 합계)</b></div>
+    ${pa.ok?"":`<p class="info" style="margin:6px 0"><b>서울 밖 건물이에요.</b> 주소는 넣지 않고 호수·용도·면적만 채울게요.</p>`}
+    <p class="note" style="margin:4px 0">지식산업센터 기준으로 전유부분은 제조시설, 공용부분 합계는 부대시설 면적에 넣어요. 실제 기재 기준은 관리기관에 확인하세요. 대지지분(부지면적)은 건축물대장에 없어서 등기부등본을 보고 직접 넣어야 해요.</p>
+    <div class="btns"><button class="pri" type="button" id="bld-apply">이대로 채우기</button><button type="button" id="bld-close">닫기</button></div></div>`}
+function applyBld(){const B=BLD;if(!B)return;const pa=parseAddr(B.road||B.jibun);const norm=x=>(x||"").replace(/[\s()·.-]/g,"");
+  if(pa.ok){const c=CENTERS.find(c=>c.gu===pa.gu&&B.name&&(norm(c.name)===norm(B.name)||norm(B.name).includes(norm(c.name))||norm(c.name).includes(norm(B.name))));
+    S.place=c?{addr:c.addr,centerId:c.id}:{addr:B.road||B.jibun};if(c)S.bkind="kic"}
+  if(B.ho)$("u-unit").value=B.ho+(/^\d+$/.test(B.ho)?"호":"");
+  const use=B.own[0]?.use;if(use)$("u-bld").value=BLD_USE(use);if(B.ownArea)$("u-area").value=fmtA(B.ownArea);
+  if(B.ownArea)$("x-mfgarea").value=fmtA(B.ownArea);if(B.commonArea)$("x-subarea").value=fmtA(B.commonArea);
+  invalidate();renderPlace();BLD=null;renderBld();
+  toast(pa.ok?"건축물대장 내용을 채웠어요. 산단 안/밖만 골라 주세요":"호수·용도·면적을 채웠어요");if(pa.ok)$("complex-card").scrollIntoView?.({behavior:"smooth",block:"center"})}
+$("btn-bld").addEventListener("click",()=>$("bld-file").click());
+$("bld-file").addEventListener("change",async e=>{const f=e.target.files?.[0];e.target.value="";if(!f)return;const box=$("bld-result");box.hidden=false;box.innerHTML=`<div class="bld-box">PDF를 읽는 중이에요…</div>`;
+  try{const pages=await readPdfItems(f);const chars=pages.reduce((n,p)=>n+p.filter(i=>i.s.trim()).length,0);
+    if(chars<20)throw new Error("글자가 없는 PDF예요(스캔·사진). 정부24에서 건축물대장을 PDF로 발급받아 올려 주세요.");
+    const B=parseBld(pages);if(!/건축물대장/.test(B.title))throw new Error("건축물대장 PDF가 아닌 것 같아요.");
+    if(!B.own.length)throw new Error(/일반건축물대장/.test(B.title)?"일반건축물대장은 아직 자동 입력을 지원하지 않아요. 용도와 면적을 직접 넣어 주세요.":"전유부분 용도·면적을 찾지 못했어요. 집합건축물대장(전유부) PDF인지 확인해 주세요.");
+    BLD=B;renderBld()}catch(err){box.innerHTML=`<div class="bld-box"><b>읽지 못했어요.</b> ${esc(err.message||"알 수 없는 오류")}</div>`}});
+$("bld-result").addEventListener("click",e=>{if(e.target.closest("#bld-apply"))applyBld();if(e.target.closest("#bld-close")){BLD=null;renderBld()}});
+
 // 글자 크기·간편 모드 (이 브라우저에 기억)
 const PREF={fz:"1",simple:false};try{Object.assign(PREF,JSON.parse(localStorage.getItem("kic-pref")||"{}"))}catch(e){}
 function applyPref(){const h=document.documentElement;h.classList.remove("fz2","fz3");if(PREF.fz!=="1")h.classList.add("fz"+PREF.fz);h.classList.toggle("simple",!!PREF.simple);
