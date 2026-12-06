@@ -1,12 +1,15 @@
 <div align="center">
 
-<img src="docs/promotion/images/2026-12-06-sandan-easy-logo.jpg" width="420" alt="산단EASY 로고">
+<img src="docs/promotion/images/2026-12-06-sandan-easy-logo.jpg" width="340" alt="산단EASY 로고">
 
 <h3>서울 산업단지·지식산업센터, 입주 가능한지 3분 만에</h3>
 
 <p>주소·공간 용도·업종을 넣으면 <b>입주 가능성 판정</b>부터 <b>팩토리온 입주계약 신청서(DOCX)</b>와 <b>공장배치도</b>까지 한 번에 만들어 드립니다.</p>
 
-<a href="https://limujin1205.github.io/202620HY12165_---/src/prototype/"><img src="https://img.shields.io/badge/%EC%82%B0%EB%8B%A8EASY_%EB%B0%94%EB%A1%9C%EA%B0%80%EA%B8%B0-034bcc?style=for-the-badge&logo=googlechrome&logoColor=white" alt="산단EASY 바로가기"></a>
+<p align="center">
+  <a href="https://limujin1205.github.io/202620HY12165_---/src/prototype/"><img src="docs/promotion/images/sandan-easy-cta-btn.png" width="620" alt="산단EASY 바로가기 →"></a>
+</p>
+
 <a href="https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan"><img src="https://img.shields.io/badge/30%EC%B4%88_%EC%88%8F%ED%8F%BC_%EC%98%81%EC%83%81-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="30초 숏폼 영상"></a>
 <a href="https://blog.naver.com/eojinlee-/224506141083"><img src="https://img.shields.io/badge/%EB%84%A4%EC%9D%B4%EB%B2%84_%EB%B8%94%EB%A1%9C%EA%B7%B8-03C75A?style=for-the-badge&logo=naver&logoColor=white" alt="네이버 블로그 홍보 글"></a>
 
