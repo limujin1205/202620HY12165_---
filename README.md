@@ -7,7 +7,7 @@
 <p>주소·공간 용도·업종을 넣으면 <b>입주 가능성 판정</b>부터 <b>팩토리온 입주계약 신청서(DOCX)</b>와 <b>공장배치도</b>까지 한 번에 만들어 드립니다.</p>
 
 <p align="center">
-  <a href="https://limujin1205.github.io/202620HY12165_---/src/prototype/"><img src="docs/promotion/images/sandan-easy-cta-btn.png" width="620" alt="산단EASY 바로가기 →"></a>
+  <a href="https://limujin1205.github.io/202620HY12165_---/src/prototype/"><img src="docs/promotion/images/sandan-easy-cta-btn.png" width="520" alt="산단EASY 바로가기 →"></a>
 </p>
 
 <a href="https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan"><img src="https://img.shields.io/badge/30%EC%B4%88_%EC%88%8F%ED%8F%BC_%EC%98%81%EC%83%81-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="30초 숏폼 영상"></a>
