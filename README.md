@@ -18,7 +18,7 @@
 
 <br><br>
 
-#### ▶ 30초 숏폼으로 먼저 보기
+#### ▶ 30초 서비스 소개 영상
 
 https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 
