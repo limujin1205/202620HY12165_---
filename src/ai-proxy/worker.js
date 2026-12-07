@@ -7,7 +7,7 @@
 //   ANTHROPIC_VERSION : (Text, 선택) 기본 2026-10-21 (Claude Console 예시와 같은 값)
 
 const MAX_PROMPT = 20000;   // 요청 1건 최대 글자 수
-const MAX_TOKENS = 1500;    // 응답 최대 토큰
+const MAX_TOKENS = 4000;    // 응답 최대 토큰 (요청의 max_tokens는 이 값까지 허용)
 
 export default {
   async fetch(req, env) {
@@ -43,13 +43,13 @@ export default {
       },
       body: JSON.stringify({
         model: env.MODEL || "claude-haiku-5-5",
-        max_tokens: MAX_TOKENS,
+        max_tokens: Math.min(MAX_TOKENS, Math.max(256, +body.max_tokens || 2000)),
         messages: [{ role: "user", content: prompt }],
       }),
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) return json({ error: "upstream", status: r.status, detail: data?.error?.message || "" }, 502);
     const text = (data.content || []).filter(c => c.type === "text").map(c => c.text).join("");
-    return json({ text });
+    return json({ text, stop_reason: data.stop_reason || "" });
   },
 };
