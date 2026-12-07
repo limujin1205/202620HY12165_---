@@ -202,6 +202,14 @@ main section>.card:first-child:not(#summary-card)>.q:first-child{display:none}
 #ly-tools .door-btn{border-color:#e8590c;color:#c2410c;font-weight:700}#ly-tools .door-btn small{font-weight:500;opacity:.8}
 #ly-tools .door-btn.need{background:#fff1e8;box-shadow:0 0 0 3px #e8590c33;animation:dpulse 1.6s ease-in-out infinite}
 @keyframes dpulse{50%{box-shadow:0 0 0 6px #e8590c1a}}@media(prefers-reduced-motion:reduce){#ly-tools .door-btn.need{animation:none}}
+.pf-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px}
+.pf-row{display:grid;grid-template-columns:28px 2fr 1.1fr .8fr 1fr 1.3fr 36px;gap:8px;align-items:end;padding:10px 12px;border:1px solid var(--glass-line);border-radius:14px;background:var(--glass-2);box-shadow:0 2px 10px rgba(30,58,110,.05)}
+.pf-row label{margin:0 0 4px;font-size:calc(12px*var(--fz,1));color:var(--sub)}.pf-row input,.pf-row select{padding:8px 10px}
+.pf-no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800;font-size:calc(12.5px*var(--fz,1));margin-bottom:7px}
+.pf-del{padding:7px 0;width:36px;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.pf-em{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--warn-soft) 70%,transparent);border:1px dashed color-mix(in srgb,var(--warn) 45%,transparent)}
+.pf-add{width:100%;border-style:dashed;border-width:2px;color:var(--brand);font-weight:700;background:transparent}
+@media(max-width:760px){.pf-row{grid-template-columns:28px 1fr 1fr 36px}.pf-row .pf-f:nth-of-type(2){grid-column:2/4}.pf-em{grid-column:1/-1;grid-template-columns:1fr}}
 .easy-only{display:none}
 html.simple .easy-only{display:block}
 html.simple .adv{display:none!important}
@@ -271,7 +279,7 @@ html.simple .card{padding:20px}
         <p class="mlbl">시연용 예시</p>
         <div class="btns" id="demo-bar" style="margin:0"><button type="button" data-demo="sw">SW 기업 (비제조)</button><button type="button" data-demo="soju">소주 양조 (제조)</button><button type="button" id="btn-reset">처음부터</button></div>
         <p class="mlbl">상태</p><div class="note" id="env-bar" style="margin:0"></div>
-        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.21 · 2026.12.07</span> · 업데이트 내역은 맨 아래에 있어요.</p>
+        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.23 · 2026.12.07</span> · 업데이트 내역은 맨 아래에 있어요.</p>
       </div>
     </details></div>
 </div>
@@ -321,7 +329,7 @@ html.simple .card{padding:20px}
     </div>
     <div id="cx-detail" hidden>
       <div class="row">
-        <div><label>산업단지</label><select id="p-complex"><option value="sdic">서울디지털국가산업단지 (서울 구로·금천)</option><option value="other">다른 산업단지 (이름 직접 입력)</option></select></div>
+        <div><label>산업단지</label><select id="p-complex"><option value="other">다른 산업단지 (이름 직접 입력)</option></select></div>
         <div><label>산단 내 구역</label><select id="p-zone"><option value="">모름</option><option>산업시설구역</option><option>지원시설구역</option><option>공공시설구역</option><option>복합구역</option></select></div>
       </div>
       <div id="p-complex-other-wrap" hidden><label>산업단지 이름</label><input id="p-complex-name" placeholder="예: 토지이음에서 확인한 산업단지명"></div>
@@ -413,7 +421,7 @@ html.simple .card{padding:20px}
     <label>사업계획 (공간 활용 계획)</label>
     <textarea id="f-plan" placeholder="AI로 초안을 만들 수 있어요." style="min-height:160px"></textarea>
     <label>주요 설비</label>
-    <input id="f-equip" placeholder="예: 서버 랙 2대, 3D 프린터 1대 (쉼표로 구분하면 공장배치도에 자동으로 들어가요)">
+    <input id="f-equip" placeholder="예: 서버 랙 2대, 3D 프린터 1대">
     <div class="btns">
       <button id="btn-plan">AI로 사업계획 쓰기</button>
       <button class="pri" id="btn-docx">DOCX 받기</button>
@@ -477,7 +485,7 @@ html.simple .card{padding:20px}
       <button type="button" data-box="휴게·화장실">＋ 휴게·화장실</button>
       <button type="button" data-box="기타">＋ 기타</button>
       <button type="button" id="ly-add-door" class="door-btn">🚪 ＋ 출입문 <small>(필수)</small></button>
-      <button type="button" id="ly-sync-eq">⚙️ 주요 설비 불러오기</button>
+      <button type="button" id="ly-sync-eq">⚙️ 생산시설 불러오기</button>
     </div>
   </div>
   <div class="card" style="padding:10px">
@@ -510,12 +518,14 @@ html.simple .card{padding:20px}
       <button type="button" class="pri" id="ly-png">공장배치도 PNG 받기</button>
       <button type="button" id="ly-clear">모두 지우기</button>
     </div>
-    <p class="note">제조시설·생산설비는 제조시설 면적, 창고·사무실·휴게·화장실은 부대시설 면적으로 합산해요. 결과·서류의 <b>주요 설비</b>는 이 단계에 들어오면 자동으로 박스로 추가되고(면적 합계 제외), <b>출입문은 반드시 하나 이상</b> 표시해야 배치도를 받을 수 있어요. 실제 제출 전 관리기관이 요구하는 축척·표기 방식을 확인하세요.</p>
+    <p class="note">제조시설·생산설비는 제조시설 면적, 창고·사무실·휴게·화장실은 부대시설 면적으로 합산해요. 결과·서류(② 팩토리온 신청서)의 <b>생산시설</b>은 이 단계에 들어오면 설비 박스로 자동 추가되고(면적 합계 제외), <b>출입문은 반드시 하나 이상</b> 표시해야 배치도를 받을 수 있어요. 실제 제출 전 관리기관이 요구하는 축척·표기 방식을 확인하세요.</p>
   </div>
 </section>
 </main>
 <footer class="adv" style="max-width:880px;margin:-40px auto 40px;padding:0 24px"><details><summary>업데이트 내역</summary>
 <ul>
+<li><b>v0.23 (12.07)</b> 생산시설을 ＋ 버튼으로 하나씩 추가(시설명·용량·수량·비고), 시설마다 배출시설 여부·종류·오염물질·배출량 선택 → 배출시설 명세 자동 작성, 공장배치도 설비 자동 배치를 주요 설비 대신 생산시설 기준으로</li>
+<li><b>v0.22 (12.07)</b> 산업단지 선택을 전국으로: 주요 국가산업단지 28곳을 시·도별로 고를 수 있고, 주소 근처 국가산단을 맨 위에 보여주고 하나뿐이면 자동 선택. 일반·도시첨단·농공단지는 이름 직접 입력</li>
 <li><b>v0.21 (12.07)</b> 공장배치도: 출입문 표시(필수, 벽을 따라 끌어 옮기기·여닫이 표시), 결과·서류의 주요 설비를 배치도에 자동 추가(설비 = 면적 합계 제외), 주요 설비 칸 "(있다면)" 삭제</li>
 <li><b>v0.20 (12.07)</b> 사이드바 단계 메뉴를 번호 중심으로: 왼쪽 큰 번호 원(진행 중 파랑·완료 초록) + 세로 진행선, 아이콘은 오른쪽 작게</li>
 <li><b>v0.19 (12.07)</b> 화면 구성 개편: 왼쪽 사이드바(단계 메뉴·내 입주 검토 카드·보기 설정) + 상단 바(경로·AI 상태·⋯ 메뉴) + 단계 머리말과 진행 막대, 글래스모피즘(반투명 유리 카드·블러), 모바일은 ☰ 서랍 메뉴</li>
@@ -725,14 +735,41 @@ function parseAddr(a){a=(a||"").replace(/\s+/g," ").trim();const sd=findSido(a);
   return{seoul,sido:seoul?"서울특별시":"",sidoS:seoul?"서울":"",sigungu:gu,gu,ok:seoul&&!!gu,implied:!named&&!!gu,ambig:!named&&AMBIG_GU.includes(gu),full:seoul&&!named?"서울특별시 "+a:a}}
 const seoulAddr=a=>parseAddr(a).full||a;
 // 입주 위치 → 이후 단계가 쓰는 센터(장소) 객체
+
+// 전국 주요 국가산업단지 (관리기관: 한국산업단지공단 지역본부) — [이름, 시·도, 시·군·구 키워드]
+// 일반·도시첨단·농공단지(전국 1,300여 곳)는 '다른 산업단지'에서 이름을 직접 입력
+const NAT_COMPLEX=[["서울디지털국가산업단지","서울특별시",["구로구","금천구"]],
+ ["남동국가산업단지","인천광역시",["남동구"]],["부평국가산업단지","인천광역시",["부평구"]],["주안국가산업단지","인천광역시",["미추홀구"]],
+ ["반월국가산업단지","경기도",["안산시"]],["시화국가산업단지","경기도",["시흥시","안산시"]],["아산국가산업단지(포승지구)","경기도",["평택시"]],["파주탄현국가산업단지","경기도",["파주시"]],["파주출판문화정보국가산업단지","경기도",["파주시"]],
+ ["북평국가산업단지","강원특별자치도",["동해시"]],["강릉 천연물바이오 국가산업단지","강원특별자치도",["강릉시"]],
+ ["오송생명과학국가산업단지","충청북도",["청주시"]],
+ ["석문국가산업단지","충청남도",["당진시"]],["아산국가산업단지(고대·부곡지구)","충청남도",["당진시","아산시"]],
+ ["군산국가산업단지","전북특별자치도",["군산시"]],["새만금국가산업단지","전북특별자치도",["군산시","김제시","부안군"]],["익산국가산업단지","전북특별자치도",["익산시"]],
+ ["빛그린국가산업단지","광주광역시",["광산구"]],["빛그린국가산업단지","전라남도",["함평군"]],
+ ["여수국가산업단지","전라남도",["여수시"]],["광양국가산업단지","전라남도",["광양시"]],["대불국가산업단지","전라남도",["영암군"]],
+ ["대구국가산업단지","대구광역시",["달성군"]],["구미국가산업단지","경상북도",["구미시"]],["포항국가산업단지","경상북도",["포항시"]],
+ ["울산미포국가산업단지","울산광역시",["남구","동구","북구","울주군"]],["온산국가산업단지","울산광역시",["울주군"]],
+ ["창원국가산업단지","경상남도",["창원시"]],
+ ["명지·녹산국가산업단지","부산광역시",["강서구"]]];
+function complexOptions(pa){const near=[],same=[],rest=[];const sgs=(pa.sigungu||"").split(" ");
+  NAT_COMPLEX.forEach(([n,sd,keys])=>{if(n==="서울디지털국가산업단지")return;const v="nc:"+n;const o=`<option value="${esc(v)}">${esc(n)}</option>`;
+    if(pa.sido===sd&&keys.some(k=>sgs.includes(k)))near.push(o);else if(pa.sido===sd||(!pa.sido&&keys.some(k=>sgs.includes(k))))same.push(o);else rest.push([sd,o])});
+  const bySd={};rest.forEach(([sd,o])=>{(bySd[sd]=bySd[sd]||[]).push(o)});
+  return `${pa.seoul?'<option value="sdic">서울디지털국가산업단지 (서울 구로·금천)</option>':""}
+   ${near.length?`<optgroup label="이 주소 근처 국가산업단지">${near.join("")}</optgroup>`:""}
+   ${same.length?`<optgroup label="${esc(pa.sido||"같은 지역")} 국가산업단지">${[...new Set(same)].join("")}</optgroup>`:""}
+   <option value="other">다른 산업단지 — 일반·도시첨단·농공단지 (이름 직접 입력)</option>
+   ${Object.entries(bySd).map(([sd,os])=>`<optgroup label="${esc(sd)}">${[...new Set(os)].join("")}</optgroup>`).join("")}`}
+function guessNat(pa){const hit=NAT_COMPLEX.filter(([n,sd,keys])=>n!=="서울디지털국가산업단지"&&(pa.sido===sd||!pa.sido)&&keys.some(k=>(pa.sigungu||"").split(" ").includes(k)));return hit.length===1?"nc:"+hit[0][0]:""}
 function buildCenter(){
   const p=S.place,pa=parseAddr(p.addr);if(!pa.ok||!p.cx)return null;if(p.complex==="sdic"&&!pa.seoul)p.complex="other";
   const kic=p.centerId?CENTERS.find(c=>c.id===p.centerId):null;
   const inC=p.cx==="in",sdic=inC&&p.complex==="sdic";
-  const complexName=sdic?"서울디지털국가산업단지":inC?(p.complexName||"산업단지(이름 미입력)"):"";
+  const nc=inC&&typeof p.complex==="string"&&p.complex.startsWith("nc:")?p.complex.slice(3):"";
+  const complexName=sdic?"서울디지털국가산업단지":nc?nc:inC?(p.complexName||"산업단지(이름 미입력)"):"";
   return{id:kic?.id||0,name:S.bkind==="kic"?(kic?.name||"지식산업센터 (이름 미입력)"):"입주 예정 건물",co:kic?.co||"",addr:seoulAddr(p.addr),gu:pa.gu,region:[pa.sidoS,pa.sigungu].filter(Boolean).join(" "),seoul:pa.seoul,sido:pa.sido,
     status:p.cx,inComplex:inC,sdic,complex:complexName,zone:inC?p.zone||"":"",isKic:S.bkind==="kic",
-    authority:sdic?"한국산업단지공단 서울지역본부":inC?(complexName+" 관리기관"):pa.gu+"청",extra:[]};
+    authority:sdic?"한국산업단지공단 서울지역본부":nc?"한국산업단지공단 (관할 지역본부)":inC?(complexName+" 관리기관"):pa.gu+"청",extra:[]};
 }
 function refreshCenter(){S.center=buildCenter()}
 // 공장 소재지 = 주소 + (주소와 겹치지 않는) 센터 이름 + 동·호
@@ -787,12 +824,13 @@ function renderAddrState(){
   if(!S.place.cx&&g.cx){S.place.cx=g.cx;if(g.complex)S.place.complex=g.complex;save()}
   document.querySelectorAll("[data-cx]").forEach(b=>b.classList.toggle("sel",b.dataset.cx===S.place.cx));
   $("cx-detail").hidden=S.place.cx!=="in";
-  const sdOpt=$("p-complex").querySelector('[value="sdic"]');sdOpt.disabled=!pa.seoul;if(!pa.seoul&&S.place.complex==="sdic")S.place.complex="other";
-  $("p-complex").value=S.place.complex||(pa.seoul&&(pa.gu==="구로구"||pa.gu==="금천구")?"sdic":"other");
+  if(!pa.seoul&&S.place.complex==="sdic")S.place.complex="";const key=(pa.sido||"")+"|"+(pa.sigungu||"");
+  if($("p-complex").dataset.k!==key){$("p-complex").innerHTML=complexOptions(pa);$("p-complex").dataset.k=key}
+  $("p-complex").value=S.place.complex||(pa.seoul&&(pa.gu==="구로구"||pa.gu==="금천구")?"sdic":guessNat(pa)||"other");if(!$("p-complex").value)$("p-complex").value="other";
   $("p-zone").value=S.place.zone||"";$("p-complex-name").value=S.place.complexName||"";
   $("p-complex-other-wrap").hidden=$("p-complex").value!=="other";
 }
-$("p-addr").addEventListener("input",()=>{S.place.addr=$("p-addr").value;S.place.centerId=null;S.place.cx=null;invalidate();renderAddrState();renderCenters()});
+$("p-addr").addEventListener("input",()=>{S.place.addr=$("p-addr").value;S.place.centerId=null;S.place.cx=null;S.place.complex=null;invalidate();renderAddrState();renderCenters()});
 $("cx").addEventListener("click",e=>{const b=e.target.closest("[data-cx]");if(!b)return;S.place.cx=b.dataset.cx;
   if(S.place.cx==="in"&&!S.place.complex)S.place.complex=$("p-complex").value;invalidate();renderAddrState()});
 ["p-complex","p-zone","p-complex-name"].forEach(id=>$(id).addEventListener("change",()=>{S.place.complex=$("p-complex").value;S.place.zone=$("p-zone").value;S.place.complexName=$("p-complex-name").value;invalidate();renderAddrState()}));
@@ -1209,23 +1247,55 @@ const FO=()=>{const f=readF(),u=readU(),ctr=S.center,v=id=>$(id)?.value||"";cons
    ["a","건축면적 (제조시설 + 부대시설, ㎡)",0,"a",mfgA||subA?String(mfgA+subA):""],["fo-coverage","건폐율 (%)",0,"i"],["fo-far","용적률 (%)",0,"i"],["fo-ceo_home","대표자 주소 (자택)",0,"i","","사업계획서 대표자 주소 칸 (개인사업자는 비워도 위 주소 사용)"],["fo-build_type","공장설립형태 (사업계획서)",0,"s",["기존 건물 입주","신규 건립 입주"]]]],
   ["사업계획서","투자규모",false,[["fo-inv_own","자기자본 (백만원)",0,"n"],["fo-inv_debt","타인자본 (백만원)",0,"n"],["fo-inv_total","계 (백만원)",0,"n","","비우면 자기+타인으로 계산"],["fo-inv_foreign","외국인 투자금액 (천불)",0,"n"],["fo-inv_foreign_rate","외국인 투자비율 (%)",0,"n"]]],
  ["사업계획서","기타사항",false,[["a","공장보유구분",1,"a",v("x-mode")?(v("x-mode").startsWith("자가")?"자가":"임대"):""],["fo-scale","공장규모",1,"s",["","대기업","중기업","소기업"]],["fo-urban","도시형공장 여부",0,"s",["","무","유"]]]],
- ["사업계획서","공장건설계획 · 생산공정",true,[["fo-process","생산공정도 (한 줄에 공정 하나, 순서대로)",1,"t","","예: 원료 세척\n발효\n증류\n병입·포장"],["fo-process_desc","생산공정 요약 설명 (공정마다 어떤 기계로 무슨 작업을 하는지)",0,"t","","예: 쌀을 세척·침지한 뒤 증자기로 고두밥을 찐다.\n누룩과 섞어 발효조에서 약 2주 발효한다."],["fo-prod_fac","생산시설 (한 줄에: 시설명 / 용량 / 수량 / 비고)",1,"t","","예: 상압 증류기 / 200L / 2대"]]],
- ["사업계획서","배출시설 · 오염물질",true,[["fo-emit_fac","배출시설 (한 줄에: 시설명 / 용량 / 수량 / 오염물질 종류 / 배출량) — 없으면 '해당없음'",0,"t","","해당없음"],["fo-air","대기 등급·배출량 (ton/년)",0,"i","","없으면 '해당없음'"],["fo-water","수질 등급·배출량 (㎥/일)",0,"i","","없으면 '해당없음'"],["fo-noise","소음·진동",1,"s",["","무","유"]]]],
+ ["사업계획서","공장건설계획 · 생산공정",true,[["fo-process","생산공정도 (한 줄에 공정 하나, 순서대로)",1,"t","","예: 원료 세척\n발효\n증류\n병입·포장"],["fo-process_desc","생산공정 요약 설명 (공정마다 어떤 기계로 무슨 작업을 하는지)",0,"t","","예: 쌀을 세척·침지한 뒤 증자기로 고두밥을 찐다.\n누룩과 섞어 발효조에서 약 2주 발효한다."],["fo-prod_fac","생산시설 (기계·설비를 하나씩 추가)",1,"pf"]]],
+ ["사업계획서","배출시설 · 오염물질",true,[["fo-emit_fac","배출시설 (위 생산시설에서 고른 것이 자동으로 들어가요)",0,"pfe"],["fo-air","대기 등급·배출량 (ton/년)",0,"i","","없으면 '해당없음'"],["fo-water","수질 등급·배출량 (㎥/일)",0,"i","","없으면 '해당없음'"],["fo-noise","소음·진동",1,"s",["","무","유"]]]],
  ["사업계획서","용수 · 전력 · 연료 사용계획",true,[["fo-w_life","생활용수 (톤/일)",0,"i","","생산공정 외 사용량"],["fo-w_ind","공업용수 (톤/일)",0,"i","","생산공정에 쓰는 용수"],["fo-p_grid","일반전력 (㎾/일)",0,"i"],["fo-p_self","자가발전 (㎾/일)",0,"i"],["fo-f_oil","석유 (ℓ/일)",0,"i"],["fo-f_gas","가스 (㎥/일)",0,"i"],["fo-f_etc","기타 연료 (톤/일)",0,"i"]]]
  ].filter(s=>!s[2]||isMfgCase())};
-const foVal=fd=>fd[3]==="a"?(fd[4]||""):($(fd[0])?.value||"");
+const foVal=fd=>fd[3]==="a"?(fd[4]||""):($(fd[0])?.value||FOSAVED[fd[0]]||"");
 function renderFOForm(){const secs=FO();let html="",tab="";
   for(const [t,name,,fields] of secs){if(t!==tab){html+=`<h3 style="font-size:calc(15px*var(--fz,1));margin:18px 0 4px">[${esc(t)}] 탭</h3>`;tab=t}
     html+=`<p style="font-weight:600;margin:12px 0 2px;font-size:calc(14px*var(--fz,1))">${esc(name)}</p><div class="row">`;
     for(const fd of fields){const [id,label,req,type,def,ph]=fd;const lab=`${esc(label)}${req?' <span style="color:var(--bad)">*</span>':""}`;
       if(type==="a"){html+=`<div><label>${lab}</label><div class="note" style="margin:0;padding:10px 0;color:${fd[4]?"var(--ink)":"var(--warn)"}">${fd[4]?esc(fd[4]):"앞 단계·위 칸에서 입력 필요"}</div></div>`;continue}
       if(type==="s"){html+=`<div><label>${lab}</label><select id="${id}">${def.map(o=>`<option ${$(id)?.value===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;continue}
+      if(type==="pf"){html+=`</div><label>${lab}</label><div id="pf-list" class="pf-list"></div><button type="button" id="pf-add" class="pf-add">＋ 생산시설 추가</button><input type="hidden" id="fo-prod_fac"><input type="hidden" id="fo-pf_json"><p class="note" style="margin-top:6px">여기 추가한 생산시설은 6단계 공장배치도에 설비 박스로 자동으로 들어가요. 각 시설이 배출시설이면 오른쪽에서 종류를 골라 주세요.</p><div class="row">`;continue}
+      if(type==="pfe"){html+=`</div><label>${lab}</label><div id="pfe-sum" class="info" style="margin:0 0 6px"></div><input type="hidden" id="fo-emit_fac"><label>생산시설 외 배출시설 <span class="opt">(선택 · 한 줄에: 시설명 / 용량 / 수량 / 오염물질 / 배출량, 예: 보일러 / 0.5t/h / 1대 / 대기: 먼지 / 0.1t/년)</span></label><textarea id="fo-emit_extra" style="min-height:70px"></textarea><div class="row">`;continue}
       const cur=$(id)?.value??"";
       if(type==="t"){html+=`</div><label>${lab}</label><textarea id="${id}" placeholder="${esc(ph||"")}">${esc(cur)}</textarea><div class="row">`;continue}
       html+=`<div><label>${lab}</label><input id="${id}" type="${type==="d"?"date":type==="n"?"number":"text"}" placeholder="${esc(ph||"")}" value="${esc(cur||def||"")}"></div>`}
     html+=`</div>`}
-  $("fo-form").innerHTML=html;restoreFO();renderFOStatus()}
+  $("fo-form").innerHTML=html;restoreFO();if($("pf-list"))pfInit();renderFOStatus()}
 let FOSAVED={};
+// ===== v0.23: 생산시설 한 줄씩 추가 + 시설별 배출시설 =====
+const splitF=l=>{l=String(l).replace(/\s*\/\s*$/,"");return(/\s\/\s/.test(l)?l.split(/\s\/\s/):l.split("/")).map(y=>y.trim())};
+const pfNoise=()=>pfData().some(r=>/소음|진동/.test(r.em||""));
+const PF_EM=["배출 없음","대기","수질","대기·수질","소음·진동"];
+function pfFromText(prod,emit){const em={};String(emit||"").split("\n").map(x=>x.trim()).filter(x=>x&&!/^해당\s*없음/.test(x)).forEach(l=>{const a=splitF(l);em[(a[0]||"").replace(/\s/g,"")]=a});
+  return String(prod||"").split("\n").map(x=>x.trim()).filter(Boolean).map(l=>{const a=splitF(l);const e=em[(a[0]||"").replace(/\s/g,"")];
+    let t="배출 없음",pol="",amt="";if(e){const k=e[3]||"";t=/대기/.test(k)&&/수질/.test(k)?"대기·수질":/수질/.test(k)?"수질":/소음|진동/.test(k)?"소음·진동":"대기";pol=k.replace(/^(대기·수질|대기|수질|소음·진동)\s*:?\s*/,"");amt=e[4]||""}
+    return{name:a[0]||"",cap:a[1]||"",qty:a[2]||"",note:a.slice(3).join(" / "),em:t,pol,amt}})}
+function pfData(){try{const j=JSON.parse(FOSAVED["fo-pf_json"]||"null");if(Array.isArray(j))return j}catch(e){}return pfFromText(FOSAVED["fo-prod_fac"],FOSAVED["fo-emit_fac"])}
+let PF=[];
+function pfRender(){const box=$("pf-list");if(!box)return;
+  box.innerHTML=PF.length?PF.map((r,i)=>`<div class="pf-row" data-pi="${i}">
+    <div class="pf-no">${i+1}</div>
+    <div class="pf-f"><label>시설명</label><input data-k="name" value="${esc(r.name)}" placeholder="예: 상압 증류기"></div>
+    <div class="pf-f"><label>용량</label><input data-k="cap" value="${esc(r.cap)}" placeholder="예: 200L, 5kW"></div>
+    <div class="pf-f"><label>수량</label><input data-k="qty" value="${esc(r.qty)}" placeholder="예: 2대"></div>
+    <div class="pf-f"><label>비고</label><input data-k="note" value="${esc(r.note)}" placeholder="선택"></div>
+    <div class="pf-f"><label>배출시설</label><select data-k="em">${PF_EM.map(o=>`<option ${r.em===o?"selected":""}>${o}</option>`).join("")}</select></div>
+    <button type="button" class="pf-del" data-del="${i}" aria-label="${i+1}번 생산시설 삭제">✕</button>
+    ${r.em&&r.em!=="배출 없음"?`<div class="pf-em"><div class="pf-f"><label>배출 오염물질 종류</label><input data-k="pol" value="${esc(r.pol)}" placeholder="${r.em==="수질"?"예: BOD, SS":r.em==="소음·진동"?"예: 소음 75dB":"예: 먼지, 휘발성유기화합물"}"></div><div class="pf-f"><label>배출량</label><input data-k="amt" value="${esc(r.amt)}" placeholder="${r.em==="수질"?"예: 2㎥/일":"예: 0.3t/년"}"></div></div>`:""}
+  </div>`).join(""):`<p class="note" style="margin:4px 0 8px">아직 생산시설이 없어요. 아래 버튼으로 하나씩 추가하세요.</p>`;pfSync()}
+function pfSync(){const pr=PF.filter(r=>r.name.trim());const prod=pr.map(r=>[r.name,r.cap,r.qty,r.note].map(x=>(x||"").trim()).join(" / ").replace(/( \/ )+$/,"")).join("\n");
+  const emRows=pr.filter(r=>r.em&&r.em!=="배출 없음").map(r=>[r.name,r.cap,r.qty,r.em+(r.pol?": "+r.pol:""),r.amt].map(x=>(x||"").trim()).join(" / ").replace(/( \/ )+$/,""));
+  const extra=($("fo-emit_extra")?.value||"").split("\n").map(x=>x.trim()).filter(Boolean);const emit=[...emRows,...extra].join("\n")||"해당없음";
+  if($("fo-prod_fac"))$("fo-prod_fac").value=prod;if($("fo-emit_fac"))$("fo-emit_fac").value=emit;if($("fo-pf_json"))$("fo-pf_json").value=JSON.stringify(PF);
+  FOSAVED["fo-prod_fac"]=prod;FOSAVED["fo-emit_fac"]=emit;FOSAVED["fo-pf_json"]=JSON.stringify(PF);
+  const s=$("pfe-sum");if(s)s.innerHTML=emRows.length?`생산시설 중 배출시설 <b>${emRows.length}개</b>: ${pr.filter(r=>r.em!=="배출 없음").map(r=>`${esc(r.name)} (${esc(r.em)})`).join(", ")}`:"생산시설 중 배출시설로 고른 것이 없어요. 서식에는 <b>해당없음</b>으로 들어가요.";
+  save();renderFOStatus?.()}
+function pfInit(){PF=pfData();pfRender()}
+
 function collectFO(){document.querySelectorAll("#fo-form [id^='fo-']").forEach(el=>FOSAVED[el.id]=el.value);save()}
 function restoreFO(){for(const k in FOSAVED){const el=$(k);if(el&&FOSAVED[k]!=null&&FOSAVED[k]!=="")el.value=FOSAVED[k]}}
 function renderFOStatus(){const all=FO().flatMap(s=>s[3]);const req=all.filter(f=>f[2]);const done=req.filter(f=>String(foVal(f)).trim()).length;
@@ -1346,12 +1416,12 @@ async function officialModel(){const D=offData(),{f,u,ctr}=D;
     {k:"t",cols:[34,66],rows:[[L("생산공정도"),L("생산공정 요약 설명")],
       [C(steps.length?steps.join("\n▼\n"):(D.mfgCase?"":"해당없음 (비제조업)"),{al:"c"}),C(foGet("fo-process_desc"))]]}]);
   // ---- 제4쪽 4. 생산시설 · 5. 배출시설 · 6. 용수·전력·연료 ----
-  const split=t=>t.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>s.split("/").map(x=>x.trim()));
+  const split=t=>t.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>splitF(s));
   const pf=split(foGet("fo-prod_fac"));const pfRows=pf.map(a=>[C(a[0]),C(a[1]||""),C(a[2]||""),C(a.slice(3).join(" / "))]);
   if(!pfRows.length&&!D.mfgCase)pfRows.push([C("해당없음 (비제조업)",{cs:4,al:"c"})]);while(pfRows.length<5)pfRows.push([C(""),C(""),C(""),C("")]);
   const ef=foGet("fo-emit_fac");const none=!ef||/^해당\s*없음/.test(ef);
   const efRows=none?[[C("해당없음",{cs:6,al:"c",b:true})]]:split(ef).map(a=>[C(a[0]),C(a[1]||""),C(a[2]||""),C(a[3]||""),C(a[4]||""),C(a.slice(5).join(" / "))]);
-  const noise=foGet("fo-noise");
+  const noise=pfNoise()?"유":foGet("fo-noise");
   pages.push([{k:"p",t:"(제4쪽)",al:"r",sz:15,after:40},{k:"p",t:"4. 생산시설 명세",b:true,sz:22,after:60},
     {k:"t",cols:[34,26,14,26],rows:[[L("시설명"),L("용량\n(마력, kW, 용적㎥ 등)"),L("수량"),L("비고")],...pfRows]},
     {k:"p",t:"",after:120},{k:"p",t:"5. 배출시설 명세",b:true,sz:22,after:60},
@@ -1424,7 +1494,9 @@ async function renderFOPreview(){collectFO();const pages=await officialModel();c
 function renderFactoryon(){renderFOStatus()}
 function renderFODocs(){const tn=$("x-mode").value;$("fo-docs").innerHTML=`<h3 style="font-size:calc(15px*var(--fz,1));margin:18px 0 4px">[구비서류] 탭</h3>`+(REQ_DOCS[tn]?`<p class="note" style="margin-top:0">${esc(tn)}</p><ol style="padding-left:20px;margin:4px 0">${REQ_DOCS[tn].map(d=>`<li>${esc(d)}</li>`).join("")}</ol>`:'<p class="note">①에서 입주형태를 고르면 표시돼요.</p>')}
 XF.forEach(k=>$("x-"+k).addEventListener("input",()=>{save();if(S.center?.status==="in"){collectFO();renderFOForm();renderFODocs()}}));
-$("fo-form").addEventListener("input",()=>{collectFO();renderFOStatus()});
+$("fo-form").addEventListener("input",e=>{const row=e.target.closest(".pf-row");if(row&&e.target.dataset.k){PF[+row.dataset.pi][e.target.dataset.k]=e.target.value;if(e.target.dataset.k==="em")pfRender();else pfSync();return}if(e.target.id==="fo-emit_extra"){pfSync()}collectFO();renderFOStatus()});
+$("fo-form").addEventListener("click",e=>{if(e.target.closest("#pf-add")){PF.push({name:"",cap:"",qty:"",note:"",em:"배출 없음",pol:"",amt:""});pfRender();const r=$("pf-list").lastElementChild;r?.querySelector("input")?.focus();return}
+  const d=e.target.closest("[data-del]");if(d){PF.splice(+d.dataset.del,1);pfRender()}});
 $("fo-form").addEventListener("change",()=>{collectFO();renderFOStatus()});
 const SAVE_MSG={declined:"저장을 취소했어요",rate_limited:"저장 창이 이미 열려 있어요. 잠시 뒤 다시 눌러 주세요",rejected_extension:"이 화면에서는 이 파일 형식을 저장할 수 없어요",extension_not_enabled:"이 화면에서는 이 파일 형식을 저장할 수 없어요",host_unavailable:"이 앱에서는 파일 저장이 안 돼요. 브라우저나 컴퓨터에서 열어 주세요",unavailable:"이 화면에서는 파일 저장이 안 돼요. 브라우저에서 열어 주세요"};
 const saveErr=(e,what)=>e?.code?(SAVE_MSG[e.code]||`저장하지 못했어요 (${e.code})`):`${what} 생성에 실패했어요${e?.message?" — "+e.message:""}`;
@@ -1469,12 +1541,12 @@ function hwpxVals(){const D=offData(),{f,u,ctr}=D;const V={};const ck=b=>b?" √
   for(let i=0;i<5;i++)V[`p_step${i}`]=i<4?(steps[i]||""):steps.slice(4).join(" → ");
   if(!steps.length&&!D.mfgCase)V.p_step0="해당없음 (비제조업)";
   V.p_pdesc=foGet("fo-process_desc");
-  const split=t=>t.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>x.split("/").map(y=>y.trim()));
+  const split=t=>t.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>splitF(x));
   const pf=split(foGet("fo-prod_fac"));for(let i=0;i<6;i++){const a=pf[i]||[];V[`p_pf${i}_n`]=a[0]||"";V[`p_pf${i}_c`]=a[1]||"";V[`p_pf${i}_q`]=a[2]||"";V[`p_pf${i}_r`]=a.slice(3).join(" / ")}
   if(!pf.length&&!D.mfgCase)V.p_pf0_n="해당없음 (비제조업)";
   const ef=foGet("fo-emit_fac");const none=!ef||/^해당\s*없음/.test(ef);const ea=none?[["해당없음"]]:split(ef);
   for(let i=0;i<4;i++){const a=ea[i]||[];V[`p_ef${i}_n`]=a[0]||"";V[`p_ef${i}_c`]=a[1]||"";V[`p_ef${i}_q`]=a[2]||"";V[`p_ef${i}_k`]=a[3]||"";V[`p_ef${i}_v`]=a[4]||""}
-  const kind=x=>/해당\s*없음/.test(x)||!x?"  ":x;V.p_air=kind(foGet("fo-air"));V.p_water=kind(foGet("fo-water"));const n=foGet("fo-noise");V.p_noise=n==="유"?"유":n==="무"?"무":"유ㆍ무";
+  const kind=x=>/해당\s*없음/.test(x)||!x?"  ":x;V.p_air=kind(foGet("fo-air"));V.p_water=kind(foGet("fo-water"));const n=pfNoise()?"유":foGet("fo-noise");V.p_noise=n==="유"?"유":n==="무"?"무":"유ㆍ무";
   for(const k of ["w_life","w_ind","p_grid","p_self","f_oil","f_gas","f_etc"])V["p_"+k]=foGet("fo-"+k);
   return V}
 const hxEsc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/\r?\n/g,"<hp:lineBreak/>");
@@ -1532,14 +1604,14 @@ const lyDoorOk=()=>!LY.boxes.length||(LY.doors||[]).length>0;
 function parseEquip(t){return String(t||"").split(/[,，;\n]|\s및\s/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)\s*(\d+)\s*(대|기|개|식|세트|set|ea)?$/i);
   const name=(m?m[1]:x).trim()||x,n=m?Math.max(1,+m[2]):1;return{key:name.replace(/\s/g,""),name,n}}).filter(e=>e.name)}
 // 결과·서류의 '주요 설비'를 배치도 박스로 (설비 = 제조시설 안의 기계라 면적 합계에서 제외)
-function syncEquip(){const list=parseEquip($("f-equip")?.value);LY.eqSeen=LY.eqSeen||[];const keys=list.map(e=>e.key);let added=0;
+function syncEquip(){const list=pfData().filter(r=>(r.name||"").trim()).map(r=>{const n=+(String(r.qty||"").match(/\d+/)||[1])[0]||1;return{key:r.name.replace(/\s/g,""),name:r.name.trim(),n}});LY.eqSeen=LY.eqSeen||[];const keys=list.map(e=>e.key);let added=0;
   LY.boxes=LY.boxes.filter(b=>b.src!=="equip"||keys.includes(b.key));
   const {W,H}=lyDims();const room=LY.boxes.find(b=>b.cat==="mfg"&&b.src!=="equip");let cx=room?room.x+0.5:0.5,cy=room?room.y+Math.ceil(room.h/2+0.6):0.5,rowH=0;const maxX=room?room.x+room.w-0.5:W-0.5;
   for(const e of list){if(LY.eqSeen.includes(e.key)||LY.boxes.some(b=>b.src==="equip"&&b.key===e.key))continue;
     const w=snap(Math.min(1.2*Math.min(e.n,3),Math.max(1,W/3))),h=snap(e.n>3?1.8:1.2);if(cx+w>maxX){cx=room?room.x+0.5:0.5;cy+=rowH+0.5;rowH=0}if(room&&cy+h>room.y+room.h-0.2&&!LY._wrapTop){LY._wrapTop=1;cy=room.y+0.5;cx=room.x+0.5;rowH=0}
     const x=Math.min(Math.max(0,cx),Math.max(0,W-w)),y=Math.min(Math.max(0,cy),Math.max(0,H-h));
     LY.boxes.push({name:e.n>1?`${e.name} ×${e.n}`:e.name,cat:"eq",x,y,w:Math.max(0.5,w),h:Math.max(0.5,h),src:"equip",key:e.key});LY.eqSeen.push(e.key);cx+=w+0.5;rowH=Math.max(rowH,h);added++}
-  LY._wrapTop=0;LY.eqSeen=LY.eqSeen.filter(k=>keys.includes(k));if(added){lySave();toast(`주요 설비 ${added}개를 배치도에 넣었어요. 실제 위치로 옮겨 주세요`)}return added}
+  LY._wrapTop=0;LY.eqSeen=LY.eqSeen.filter(k=>keys.includes(k));if(added){lySave();toast(`생산시설 ${added}개를 배치도에 넣었어요. 실제 위치로 옮겨 주세요`)}return added}
 
 function lyDims(){const A=+$("ly-area").value||+readU().area||100;let W=+$("ly-w").value||Math.sqrt(A);W=Math.max(1,W);return{A,W,H:A/W}}
 const LYPX=720;
@@ -1590,7 +1662,7 @@ $("ly-stage").addEventListener("pointermove",e=>{if(!drag)return;const p=svgPt(e
 ["ly-area","ly-w"].forEach(id=>$(id).addEventListener("input",()=>{lySave();renderLayout()}));
 $("ly-add-door").onclick=()=>{LY.doors=LY.doors||[];const used=LY.doors.map(d=>d.side);const side=["bottom","right","top","left"].find(x=>!used.includes(x))||"bottom";
   LY.doors.push({side,pos:null,w:1.2,name:LY.doors.length?"출입문 "+(LY.doors.length+1):"출입문"});LY.dsel=LY.doors.length-1;LY.sel=null;lySave();renderLayout();toast("출입문을 넣었어요. 끌어서 실제 위치로 옮겨 주세요")};
-$("ly-sync-eq").onclick=()=>{LY.eqSeen=[];const n=syncEquip();renderLayout();if(!n)toast(parseEquip($("f-equip").value).length?"주요 설비가 이미 배치도에 있어요":"5단계 '일반 초안'의 주요 설비 칸에 설비를 적어 주세요 (예: 상압 증류기 2대, 발효조 4기)")};
+$("ly-sync-eq").onclick=()=>{LY.eqSeen=[];const n=syncEquip();renderLayout();if(!n)toast(pfData().some(r=>(r.name||"").trim())?"생산시설이 이미 배치도에 있어요":"5단계 '② 팩토리온 신청서'의 생산시설에 기계·설비를 추가해 주세요")};
 ["ly-dside","ly-dw","ly-dname"].forEach(id=>$(id).addEventListener("input",()=>{const d=LY.doors[LY.dsel];if(!d)return;d.side=$("ly-dside").value;d.w=Math.max(0.6,+$("ly-dw").value||d.w);d.name=$("ly-dname").value;lySave();renderLayout()}));
 $("ly-ddel").onclick=()=>{LY.doors.splice(LY.dsel,1);LY.dsel=null;lySave();renderLayout()};
 $("ly-del").onclick=()=>{LY.boxes.splice(LY.sel,1);LY.sel=null;lySave();renderLayout()};
