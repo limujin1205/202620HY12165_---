@@ -237,6 +237,7 @@ main section>.card:first-child:not(#summary-card):not(#pf-card)>.q:first-child{d
 .pf-units{grid-column:2/-1}.pf-units .unit-chips{margin-top:0}.pf-units:has(.unit-chips[hidden]){display:none}
 .qty-w{display:flex;gap:4px}.qty-w input{min-width:0;flex:1 1 50%}.qty-w select{flex:1 1 50%;min-width:0;padding-left:6px;padding-right:2px}
 .unit-chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px;font-size:calc(12px*var(--fz,1));color:var(--warn)}.unit-chips span{margin-right:2px}.unit-chips button{padding:3px 9px;border-radius:999px;font-size:calc(12.5px*var(--fz,1));line-height:1.3}
+.docdate{margin:12px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.docdate>label{font-weight:600;display:block;margin:0 0 6px}.docdate-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.docdate-r input[type=date]{width:auto;min-width:170px}
 .ly-pop .pop-lock{padding:6px 12px;font-size:13px}.ly-pop .pop-lock.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
 .ly-pop .pop-del{padding:6px 12px;font-size:13px;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 @media(max-width:720px){.ly-pop{position:relative;left:auto!important;top:auto!important;width:auto;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}}
@@ -374,7 +375,7 @@ html.simple .card{padding:20px}
         <p class="mlbl">시연용 예시</p>
         <div class="btns" id="demo-bar" style="margin:0"><button type="button" data-demo="sw">SW 기업 (비제조)</button><button type="button" data-demo="soju">소주 양조 (제조)</button><button type="button" id="btn-reset">처음부터</button></div>
         <p class="mlbl">상태</p><div class="note" id="env-bar" style="margin:0"></div>
-        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.28.10 · 2026.12.09</span> · 업데이트 내역은 맨 아래에 있어요.</p>
+        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.28.11 · 2026.12.09</span> · 업데이트 내역은 맨 아래에 있어요.</p>
       </div>
     </details></div>
 </div>
@@ -552,6 +553,7 @@ html.simple .card{padding:20px}
     <div id="fo-final" hidden>
       <div id="val-box"></div>
       <div id="fo-docs"></div>
+      <div class="docdate"><label for="fo-docdate">서식에 들어갈 작성일</label><div class="docdate-r"><input type="date" id="fo-docdate"><label class="ack" style="margin:0;font-weight:500"><input type="checkbox" id="fo-dateblank"> 비워 두고 제출할 때 손으로 쓸게요</label></div><small class="hint" id="docdate-hint"></small></div>
       <p class="note">먼저 <b>서식 미리보기</b>로 공식 서식에 값이 어디에 들어가는지 확인한 뒤 받으세요. 고칠 곳이 있으면 위 탭으로 돌아가 고치면 돼요.</p>
       <div class="btns"><button id="btn-fo-preview">서식 미리보기</button><button class="pri" id="btn-hwpx-app">입주계약 신청서·동의서 (HWPX)</button><button class="pri" id="btn-hwpx-plan">사업계획서 (HWPX)</button></div>
       <div id="fo-preview" hidden></div>
@@ -642,6 +644,7 @@ html.simple .card{padding:20px}
 </main>
 <footer class="adv" style="max-width:880px;margin:-40px auto 40px;padding:0 24px"><details><summary>업데이트 내역</summary>
 <ul>
+<li><b>v0.28.11 (12.09)</b> 서식 날짜 칸(신청서 신청일·동의서·사업계획서 표지)에 받는 날 날짜 자동 입력, 최종 확인에서 날짜 고르기·비워 두기 가능</li>
 <li><b>v0.28.10 (12.09)</b> 생산시설 수량은 숫자+단위 선택(기본 대), 용량·배출량을 숫자만 쓰면 단위 버튼 안내, 결과·서류의 주요 설비를 생산시설로 자동 채우기</li>
 <li><b>v0.28.9 (12.09)</b> 배치도 박스 이름의 마지막 글자가 지워지지 않던 문제 수정(한글 입력 중 칸을 다시 채우던 문제), 이름이 비면 「이름을 입력해 주세요」 안내·도면에 (이름 없음) 표시·서식 받기 전 확인</li>
 <li><b>v0.28.8 (12.09)</b> 시연용 예시 회사를 실제 회사처럼: 주식회사 누리포캐스트(수요예측 SaaS), 농업회사법인 주식회사 한양증류소(증류식 소주). 담당자·연락처·이메일·홈페이지·자산까지 채움 (모두 가상)</li>
@@ -1530,7 +1533,10 @@ function foTabRender(){if(!$("fo-tabs"))return;const v=validateAll(),cf=conflict
   $("fo-prev").hidden=FOTAB===1;$("fo-next").hidden=FOTAB===5;$("fo-next").textContent=FOTAB===4?"최종 확인 →":"다음 →";
   if(FOTAB===5)renderVal()}
 function foTab(k){collectFO();FOTAB=k;foTabRender();$("fo-tabs").scrollIntoView({behavior:"smooth",block:"start"})}
-function renderVal(){const v=validateAll(),errs=v.filter(x=>x.lv==="err"),warns=v.filter(x=>x.lv==="warn"),cf=conflicts(),open=cf.filter(c=>!acked(c)),ok=!errs.length&&!open.length;
+function renderDocDate(){const blank=FOSAVED.__dateBlank==="1",D=docDate(),t=new Date();$("fo-dateblank").checked=blank;$("fo-docdate").disabled=blank;
+  $("fo-docdate").value=FOSAVED.__docDate||`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+  $("docdate-hint").textContent=blank?"신청서·동의서·사업계획서의 날짜 칸을 비워 둬요.":FOSAVED.__docDate?`고른 날짜(${D.y}. ${D.m}. ${D.d}.)로 들어가요. 비우면 다시 받는 날 날짜가 자동으로 들어가요.`:`받는 날 날짜가 자동으로 들어가요 (오늘이면 ${D.y}. ${D.m}. ${D.d}.). 신청서 신청일, 동의서 날짜, 사업계획서 표지에 들어가요.`}
+function renderVal(){renderDocDate();const v=validateAll(),errs=v.filter(x=>x.lv==="err"),warns=v.filter(x=>x.lv==="warn"),cf=conflicts(),open=cf.filter(c=>!acked(c)),ok=!errs.length&&!open.length;
   const item=x=>`<li><b>${esc(x.label)}</b> — ${esc(x.msg)} <span class="note" style="margin:0">(${esc(x.where||"")})</span>${x.id?` <button type="button" class="linkbtn" data-goto="${esc(x.id)}">고치기</button>`:""}</li>`;
   $("val-box").innerHTML=`<div class="val-head ${ok?"ok":"bad"}" role="status">${ok?"✓ 검사 통과 — 공식 서식(HWPX)을 받을 수 있어요":`서식을 받기 전에 <b>${errs.length+open.length}곳</b>을 확인해야 해요`}</div>
    ${errs.length?`<p class="val-t">고쳐야 할 입력 ${errs.length}개</p><ul class="val-list">${errs.map(item).join("")}</ul>`:""}
@@ -1772,6 +1778,7 @@ async function renderFOPreview(){collectFO();const pages=await officialModel();c
   const fz=sz=>`${(sz*0.084).toFixed(3)}cqw`,gap=tw=>`${(tw*0.0084).toFixed(3)}cqw`;
   const td=c=>`<td${c.cs?` colspan="${c.cs}"`:""}${c.rs?` rowspan="${c.rs}"`:""} style="border:1px solid #555;padding:.45cqw .7cqw;vertical-align:middle;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;text-align:${c.al==="c"?"center":c.al==="r"?"right":"left"};${c.gray?"background:#d9d9d9;":c.sh?"background:#f2f2f2;":""}${c.b?"font-weight:700;":""}font-size:${fz(c.sz||(c.sh?17:18))}">${esc(c.t)}</td>`;
   const body=pg=>pg.map(bl=>{
+    if(bl.k==="p"&&bl.t)bl={...bl,t:fillDateText(bl.t)};
     if(bl.k==="p")return bl.t?`<p style="margin:0 0 ${gap(bl.after??60)};text-align:${bl.al==="c"?"center":bl.al==="r"?"right":"left"};${bl.b?"font-weight:700;":""}font-size:${fz(bl.sz||18)};${bl.pb?"border-top:1px dashed #999;padding-top:1cqw;margin-top:1.4cqw;":""}">${esc(bl.t)}</p>`:"";
     if(bl.k==="note")return `<p style="margin:.4cqw 0 .8cqw;color:#8a5a00;font-size:${fz(19)}">※ ${esc(bl.t)}</p>`;
     if(bl.k==="img"){const u=URL.createObjectURL(bl.blob);urls.push(u);return `<img src="${u}" alt="공장배치도" style="width:100%;height:auto;border:1px solid #ccc">`}
@@ -1796,6 +1803,8 @@ $("fo-form").addEventListener("click",e=>{if(e.target.closest("[data-golayout]")
 $("fo-form").addEventListener("change",()=>{collectFO();renderFOStatus()});
 
 // v0.28 탭·검증 이벤트
+$("fo-docdate").addEventListener("change",e=>{const v=e.target.value,t=new Date(),today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;if(!v||v===today)delete FOSAVED.__docDate;else FOSAVED.__docDate=v;save();renderDocDate()});
+$("fo-dateblank").addEventListener("change",e=>{if(e.target.checked)FOSAVED.__dateBlank="1";else delete FOSAVED.__dateBlank;save();renderDocDate()});
 $("fo-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-fotab]");if(b)foTab(+b.dataset.fotab)});
 $("fo-prev").addEventListener("click",()=>foTab(Math.max(1,FOTAB-1)));
 $("fo-next").addEventListener("click",()=>{collectFO();const errs=validateAll().filter(x=>x.lv==="err"&&x.tab===FOTAB&&!String(x.id).startsWith("#"));
@@ -1864,11 +1873,15 @@ const hxEsc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(
 async function layoutPadded(){const blob=await layoutPng();const img=await createImageBitmap(blob);const W=1305,H=1000;const cv=document.createElement("canvas");cv.width=W;cv.height=H;
   const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);const s=Math.min(W/img.width,H/img.height);g.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s);
   return await new Promise(r=>cv.toBlob(r,"image/png"))}
+// v0.28.11 서식 작성일: 기본은 받는 날(오늘) 자동, 날짜를 고르거나 비워 둘 수 있음
+function docDate(){if(FOSAVED.__dateBlank==="1")return null;const v=FOSAVED.__docDate;const d=v&&/^\d{4}-\d{2}-\d{2}$/.test(v)?new Date(v+"T00:00:00"):new Date();return{y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}}
+const fillDateText=t=>{const D=docDate();if(!D)return t;return String(t).replace(/^20\s*\.\s*\.\s*\.$/,`${D.y}.  ${D.m}.  ${D.d}.`).replace(/^년\s+월\s+일$/,`${D.y}년  ${D.m}월  ${D.d}일`)};
+function fillDateXml(x){const D=docDate();if(!D)return x;return x.replace(/<hp:t>20\s*\.\s*\.\s*\.<\/hp:t>/g,`<hp:t>${D.y}.  ${D.m}.  ${D.d}.</hp:t>`).replace(/<hp:t>년\s+월\s+일<\/hp:t>/g,`<hp:t>${D.y}년  ${D.m}월  ${D.d}일</hp:t>`)}
 async function buildHwpx(kind){if(!window.JSZip)throw new Error("jszip");if(kind==="plan"){if(!LY._loaded){lyLoad();LY._loaded=true}if(!lyDoorOk())throw Object.assign(new Error("출입문"),{code:"door"})}const V=hwpxVals();
   const zip=await JSZip.loadAsync(kind==="app"?HWPX_APP:HWPX_PLAN,{base64:true});
   for(const name of Object.keys(zip.files).filter(n=>/^Contents\/section\d+\.xml$/.test(n))){let x=await zip.file(name).async("string");
     if(kind==="plan"&&name==="Contents/section0.xml"&&!LY.boxes.length)x=x.replace(/<hp:pic [^>]*id="777000777"[\s\S]*?<\/hp:pic>/,"");
-    x=x.replace(/\{\{([a-z0-9_]+)\}\}/g,(m,k)=>hxEsc(V[k]));zip.file(name,x,{createFolders:false})}
+    x=fillDateXml(x.replace(/\{\{([a-z0-9_]+)\}\}/g,(m,k)=>hxEsc(V[k])));zip.file(name,x,{createFolders:false})}
   if(kind==="plan"){if(LY.boxes.length)zip.file("BinData/layout.png",await layoutPadded(),{createFolders:false});}
   const mt=await zip.file("mimetype").async("string");zip.file("mimetype",mt,{compression:"STORE"});
   return await zip.generateAsync({type:"blob",mimeType:"application/hwp+zip",compression:"DEFLATE"})}

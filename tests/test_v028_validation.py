@@ -62,6 +62,11 @@ with sync_playwright() as p:
     check("HWPX에는 빈칸", pg.evaluate("hwpxVals().p_zoning") == "")
     pg.select_option("#fo-zoning", "준공업지역"); pg.evaluate("collectFO()")
 
+    print("[3-1] 서식 작성일 자동")
+    import datetime; td=datetime.date.today()
+    check("작성일 기본 = 오늘", pg.evaluate("(()=>{const D=docDate();return [D.y,D.m,D.d]})()") == [td.year, td.month, td.day])
+    check("날짜 칸 채우기 (20 . . . / 년 월 일)", pg.evaluate("fillDateText('20      .      .      .')") == f"{td.year}.  {td.month}.  {td.day}." and pg.evaluate("fillDateText('년      월      일')") == f"{td.year}년  {td.month}월  {td.day}일")
+    check("관리기관 확인란 날짜는 그대로", pg.evaluate("fillDateText('확인합니다.\\n\\n년      월      일\\n관리기관')").startswith("확인합니다"))
     print("[4] 사업 유형 ↔ 업종코드 충돌")
     pg.evaluate("S.btype='비제조업';S.codes=['11122'];save()")
     cf = pg.evaluate("conflicts().map(c=>c.key)"); check("유형 충돌 감지", "type" in cf, cf)
