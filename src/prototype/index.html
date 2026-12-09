@@ -226,6 +226,8 @@ main section>.card:first-child:not(#summary-card):not(#pf-card)>.q:first-child{d
 .ly-pop .row{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}.ly-pop .row .full{grid-column:1/-1}
 .ly-pop label{font-size:calc(12px*var(--fz,1));margin:6px 0 3px}.ly-pop input,.ly-pop select{padding:8px 10px;font-size:calc(14px*var(--fz,1));min-height:0}
 .ly-pop .pop-f{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.ly-pop .pop-f .note{margin:0}
+.toast-undo{margin-left:10px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;pointer-events:auto;cursor:pointer;background:var(--brand);color:#fff;border:0}
+.ly-pop .pop-lock{padding:6px 12px;font-size:13px}.ly-pop .pop-lock.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
 .ly-pop .pop-del{padding:6px 12px;font-size:13px;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
 @media(max-width:720px){.ly-pop{position:relative;left:auto!important;top:auto!important;width:auto;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}}
 @media(prefers-reduced-motion:no-preference){.ly-pop:not([hidden]){animation:popin .14s ease-out}@keyframes popin{from{opacity:0;transform:scale(.97)}}}
@@ -362,7 +364,7 @@ html.simple .card{padding:20px}
         <p class="mlbl">시연용 예시</p>
         <div class="btns" id="demo-bar" style="margin:0"><button type="button" data-demo="sw">SW 기업 (비제조)</button><button type="button" data-demo="soju">소주 양조 (제조)</button><button type="button" id="btn-reset">처음부터</button></div>
         <p class="mlbl">상태</p><div class="note" id="env-bar" style="margin:0"></div>
-        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.28.3 · 2026.12.09</span> · 업데이트 내역은 맨 아래에 있어요.</p>
+        <p class="note" style="margin:10px 0 0">산단EASY <span class="tag">v0.28.6 · 2026.12.09</span> · 업데이트 내역은 맨 아래에 있어요.</p>
       </div>
     </details></div>
 </div>
@@ -587,6 +589,7 @@ html.simple .card{padding:20px}
       <button type="button" data-box="기타">＋ 기타</button>
       <button type="button" id="ly-add-door" class="door-btn">🚪 ＋ 출입문 <small>(필수)</small></button>
       <button type="button" id="ly-sync-eq">⚙️ 생산시설 불러오기</button>
+      <button type="button" id="ly-lock-all" hidden>🔒 공간 모두 고정</button>
     </div>
   </div>
   <div class="card ly-wrap" id="ly-wrap" style="padding:10px">
@@ -600,7 +603,8 @@ html.simple .card{padding:20px}
         <div><label for="ly-bw">가로 (m)</label><input id="ly-bw" type="number" min="0.5" step="0.5" inputmode="decimal"></div>
         <div><label for="ly-bh">세로 (m)</label><input id="ly-bh" type="number" min="0.5" step="0.5" inputmode="decimal"></div>
       </div>
-      <div class="pop-f"><span class="note" id="ly-pop-area"></span><button type="button" id="ly-del" class="pop-del">삭제</button></div>
+      <div class="pop-f"><span class="note" id="ly-pop-area"></span><span style="display:flex;gap:6px"><button type="button" id="ly-lock" class="pop-lock">📌 고정</button><button type="button" id="ly-del" class="pop-del">삭제</button></span></div>
+      <p class="note" id="ly-lock-note" style="margin:6px 0 0" hidden>🔒 고정된 박스는 끌어서 옮길 수 없고, 눌러도 아래·위의 다른 박스가 선택되지 않게 비켜 줘요. 다시 고르려면 오른쪽 위 🔒를 누르세요.</p>
     </div>
     <div class="ly-pop" id="ly-door-edit" role="dialog" aria-label="선택한 출입문" hidden>
       <div class="pop-h"><b>🚪 선택한 출입문</b><button type="button" class="pop-x" data-popx aria-label="닫기">✕</button></div>
@@ -617,6 +621,7 @@ html.simple .card{padding:20px}
     <div class="btns" style="margin-top:0">
       <button type="button" id="ly-apply">면적을 신청서에 반영</button>
       <button type="button" id="ly-png">공장배치도 PNG 받기</button>
+      <button type="button" id="ly-clear-eq">⚙️ 설비만 지우기</button>
       <button type="button" id="ly-clear">모두 지우기</button>
     </div>
     <div class="btns"><button type="button" class="pri" id="ly-next">다음: 결과·서류 →</button></div>
@@ -626,6 +631,9 @@ html.simple .card{padding:20px}
 </main>
 <footer class="adv" style="max-width:880px;margin:-40px auto 40px;padding:0 24px"><details><summary>업데이트 내역</summary>
 <ul>
+<li><b>v0.28.6 (12.09)</b> 배치도 「⚙️ 설비만 지우기」: 공간·출입문은 두고 설비 박스만 지우기(되돌리기 가능). 다시 넣으려면 「생산시설 불러오기」</li>
+<li><b>v0.28.5 (12.09)</b> 배치도 박스 고정: 팝업의 📌 고정, 도구의 「🔒 공간 모두 고정」. 고정된 박스는 🔒 표시, 끌리지 않고 눌러도 선택되지 않아 안쪽 설비만 편하게 움직여요(🔒를 누르면 다시 선택)</li>
+<li><b>v0.28.4 (12.09)</b> 배치도 설비 박스 글자 크기를 모두 같게(예시·새로 추가 구분 없이), 설비 자동 배치 시 방 이름표·다른 설비와 겹치지 않게, 방 이름표는 설비를 피해 위아래로 비켜 표시</li>
 <li><b>v0.28.3 (12.09)</b> 생산시설 수량만큼 배치도에 설비 박스를 하나씩(발효조 1, 발효조 2 …) 넣고, 이름이 닮은 방(발효조→발효실, 증류기→증류실)에 놓아요. 작은 박스는 이름을 줄바꿈·축소해 겹치지 않게. 예전 「발효조 ×4」 박스는 자동으로 나눠져요</li>
 <li><b>v0.28.2 (12.09)</b> 어두운 화면에서 생산시설 입력칸이 흰 바탕에 흰 글씨로 보이던 문제 수정(출입문 필수 버튼도)</li>
 <li><b>v0.28.1 (12.09)</b> 공장배치도에서 박스·출입문을 고르면 편집 칸이 아래가 아니라 그 옆에 팝업으로 떠요(좁은 화면은 아래쪽 시트). ✕나 Esc로 닫기</li>
@@ -1876,17 +1884,20 @@ function parseEquip(t){return String(t||"").split(/[,，;\n]|\s및\s/).map(x=>x.
 // 결과·서류의 '주요 설비'를 배치도 박스로 (설비 = 제조시설 안의 기계라 면적 합계에서 제외)
 function syncEquip(){const list=pfData().filter(r=>(r.name||"").trim()).flatMap(r=>{const n=Math.min(20,+(String(r.qty||"").match(/\d+/)||[1])[0]||1),base=r.name.replace(/\s/g,""),nm=r.name.trim();return Array.from({length:n},(_,j)=>({key:n>1?`${base}#${j+1}`:base,base,name:n>1?`${nm} ${j+1}`:nm}))});LY.eqSeen=LY.eqSeen||[];const keys=list.map(e=>e.key);let added=0;
   LY.boxes=LY.boxes.filter(b=>b.src!=="equip"||keys.includes(b.key));
-  const {W,H}=lyDims(),rooms=LY.boxes.filter(b=>b.cat==="mfg"&&b.src!=="equip"),cur=new Map();
+  const {W,H}=lyDims(),rooms=LY.boxes.filter(b=>b.cat==="mfg"&&b.src!=="equip");
   // 이름이 닮은 방에 넣기 (발효조→발효실, 증류기→증류실, 병입기→병입·포장), 없으면 첫 제조시설
   const pick=base=>{const k=base.replace(/^(상압|감압|연속식|자동|반자동)/,"").slice(0,2);return rooms.find(r=>r.name.replace(/\s/g,"").includes(k))||rooms[0]||null};
-  const U=snap(1.5),G=0.5;
+  const U=1.5,G=0.4,kk=lyScale();
+  // 방 이름표 자리(가운데)와 이미 놓인 박스를 피해서, 방의 왼쪽 위부터 빈 자리를 찾음
+  const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+  const labelRect=r=>{const lw=Math.max(lyTw(r.name||"")*13,82)/kk+0.3,lh=34/kk+0.2;return{x:r.x+r.w/2-lw/2,y:r.y+r.h/2-lh/2,w:lw,h:lh}};
+  const eqB=()=>LY.boxes.filter(b=>b.src==="equip").map(b=>({x:b.x-G/2,y:b.y-G/2,w:b.w+G,h:b.h+G}));
+  const scan=(R,blocks)=>{for(let y=R.y+0.25;y+U<=R.y+R.h-0.15+1e-9;y+=0.25)for(let x=R.x+0.25;x+U<=R.x+R.w-0.15+1e-9;x+=0.25){const c={x,y,w:U,h:U};if(!blocks.some(b=>hit(c,b)))return{x,y}}return null};
+  // 1) 그 방에서 이름표·설비를 피해 → 2) 그 방에서 설비만 피해 → 3) 다른 제조시설 → 4) 도면 아무 곳
+  const spot=room=>(room&&(scan(room,[labelRect(room),...eqB()])||scan(room,eqB())))||rooms.map(r=>scan(r,[labelRect(r),...eqB()])).find(Boolean)||scan({x:0,y:0,w:W,h:H},[...LY.boxes.filter(b=>b.src!=="equip").map(labelRect),...eqB()])||{x:0.3,y:0.3};
   for(const e of list){if(LY.eqSeen.includes(e.key)||LY.boxes.some(b=>b.src==="equip"&&b.key===e.key))continue;
-    const room=pick(e.base),rk=room?LY.boxes.indexOf(room):-1;let c=cur.get(rk);
-    if(!c){const top=room?room.y+Math.min(room.h-U-0.3,Math.ceil(room.h/2+0.6)):0.5;c={x0:room?room.x+0.5:0.5,cx:room?room.x+0.5:0.5,cy:Math.max(room?room.y+0.3:0.5,top),rowH:0,maxX:room?room.x+room.w-0.3:W-0.3,maxY:room?room.y+room.h-0.2:H,wrapped:0,top0:room?room.y+0.4:0.5};cur.set(rk,c)}
-    if(c.cx+U>c.maxX){c.cx=c.x0;c.cy+=c.rowH+G;c.rowH=0}
-    if(room&&c.cy+U>c.maxY&&!c.wrapped){c.wrapped=1;c.cy=c.top0;c.cx=c.x0;c.rowH=0}
-    const x=Math.min(Math.max(0,c.cx),Math.max(0,W-U)),y=Math.min(Math.max(0,c.cy),Math.max(0,H-U));
-    LY.boxes.push({name:e.name,cat:"eq",x,y,w:U,h:U,src:"equip",key:e.key});LY.eqSeen.push(e.key);c.cx+=U+G;c.rowH=Math.max(c.rowH,U);added++}
+    const room=pick(e.base);const p=spot(room);
+    LY.boxes.push({name:e.name,cat:"eq",x:Math.round(Math.min(Math.max(0,p.x),Math.max(0,W-U))*100)/100,y:Math.round(Math.min(Math.max(0,p.y),Math.max(0,H-U))*100)/100,w:U,h:U,src:"equip",key:e.key});LY.eqSeen.push(e.key);added++}
   LY.eqSeen=LY.eqSeen.filter(k=>keys.includes(k));if(added){lySave();toast(`생산시설 ${added}개를 배치도에 넣었어요. 실제 위치로 옮겨 주세요`)}return added}
 
 function lyDims(){const A=+$("ly-area").value||+readU().area||100;let W=+$("ly-w").value||Math.sqrt(A);W=Math.max(1,W);return{A,W,H:A/W}}
@@ -1894,10 +1905,11 @@ const LYPX=720;
 function lyScale(){const {W,H}=lyDims();return Math.min(LYPX/W,520/H)}
 function renderLayout(){if(!$("ly-area").value&&readU().area)$("ly-area").value=readU().area;
   const {A,W,H}=lyDims(),k=lyScale(),pw=W*k,ph=H*k,pad=30;
+  const eqFs=lyEqFs(k,12,9);
   const boxes=LY.boxes.map((b,i)=>{const c=b.cat==="mfg"?"#2457d6":b.cat==="sub"?"#1d8a4e":b.cat==="eq"?EQ_C:"#8a8f99";const sel=LY.sel===i;
-    return `<g data-i="${i}" style="cursor:move"><rect x="${pad+b.x*k}" y="${pad+b.y*k}" width="${b.w*k}" height="${b.h*k}" fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="${sel?3:1.5}"/>
-    ${lyLabel(b,pad,k)}
-    <rect data-rs="${i}" x="${pad+(b.x+b.w)*k-12}" y="${pad+(b.y+b.h)*k-12}" width="14" height="14" fill="${c}" style="cursor:nwse-resize"/></g>`}).join("");
+    return `<g data-i="${i}" style="${b.lock?"pointer-events:none":"cursor:move"}"><rect x="${pad+b.x*k}" y="${pad+b.y*k}" width="${b.w*k}" height="${b.h*k}" fill="${c}" fill-opacity="0.14" stroke="${c}" stroke-width="${sel?3:1.5}"/>
+    ${lyLabel(b,pad,k,eqFs)}
+    ${b.lock?"":`<rect data-rs="${i}" x="${pad+(b.x+b.w)*k-12}" y="${pad+(b.y+b.h)*k-12}" width="14" height="14" fill="${c}" style="cursor:nwse-resize"/>`}</g>`}).join("")+LY.boxes.map((b,i)=>b.lock?`<g data-lock="${i}" style="cursor:pointer"><title>고정됨 — 눌러서 선택</title><circle cx="${pad+(b.x+b.w)*k-11}" cy="${pad+b.y*k+11}" r="10" fill="var(--card)" fill-opacity=".85"${LY.sel===i?` stroke="var(--brand)" stroke-width="2"`:""}/><text x="${pad+(b.x+b.w)*k-11}" y="${pad+b.y*k+15.5}" text-anchor="middle" font-size="12">🔒</text></g>`:"").join("");
   const grid=[];for(let x=0;x<=W;x+=1)grid.push(`<line x1="${pad+x*k}" y1="${pad}" x2="${pad+x*k}" y2="${pad+ph}" stroke="currentColor" stroke-opacity="${x%5?0.07:0.18}"/>`);
   for(let y=0;y<=H;y+=1)grid.push(`<line x1="${pad}" y1="${pad+y*k}" x2="${pad+pw}" y2="${pad+y*k}" stroke="currentColor" stroke-opacity="${y%5?0.07:0.18}"/>`);
   $("ly-stage").innerHTML=`<svg id="ly-svg" viewBox="0 0 ${pw+pad*2} ${ph+pad*2}" style="width:100%;height:auto;color:var(--ink);display:block">${grid.join("")}
@@ -1910,7 +1922,8 @@ function renderLayout(){if(!$("ly-area").value&&readU().area)$("ly-area").value=
   const sum=lySums();$("ly-sum").innerHTML=`${lyDoorOk()?(LY.doors.length?`<span style="color:${DOOR_C};font-weight:700">🚪 출입문 ${LY.doors.length}개</span> · `:""):'<b style="color:var(--bad)">🚪 출입문을 표시해 주세요 (필수)</b> · '}전체 ${A.toFixed(1)}㎡ (${W.toFixed(1)}×${H.toFixed(1)}m) · 제조시설 <b>${sum.mfg.toFixed(1)}㎡</b> · 부대시설 <b>${sum.sub.toFixed(1)}㎡</b>${sum.mfg+sum.sub+sum.etc>A+0.01?' · <b style="color:var(--bad)">박스 합계가 전체 면적보다 커요</b>':""}${LY.boxes.length?"":" · 위 버튼으로 박스를 추가하세요"}`;
   const b=LY.boxes[LY.sel];$("ly-edit").hidden=!b;if(b){$("ly-name").value=b.name;$("ly-cat").value=b.cat;$("ly-bw").value=r2(b.w);$("ly-bh").value=r2(b.h)}
   const d=(LY.doors||[])[LY.dsel];$("ly-door-edit").hidden=!d;if(d){$("ly-dside").value=d.side;$("ly-dw").value=r2(d.w);$("ly-dname").value=d.name||""}
-  if(b){$("ly-pop-t").textContent=b.name||"선택한 박스";$("ly-pop-area").textContent=`${(b.w*b.h).toFixed(1)}㎡`}
+  if(b){$("ly-pop-t").textContent=(b.lock?"🔒 ":"")+(b.name||"선택한 박스");$("ly-pop-area").textContent=`${(b.w*b.h).toFixed(1)}㎡`;$("ly-lock").textContent=b.lock?"🔓 고정 풀기":"📌 고정";$("ly-lock").classList.toggle("on",!!b.lock);$("ly-lock-note").hidden=!b.lock}
+  {const rooms=LY.boxes.filter(x=>x.cat!=="eq");$("ly-lock-all").hidden=!rooms.length;$("ly-lock-all").textContent=rooms.length&&rooms.every(x=>x.lock)?"🔓 공간 고정 모두 풀기":"🔒 공간 모두 고정"}
   lyPopPlace()
   $("ly-add-door").classList.toggle("need",!lyDoorOk())}
 // 선택한 박스·출입문 옆에 편집 팝업 놓기 (좁은 화면은 아래쪽 시트)
@@ -1926,10 +1939,18 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-popx]")){LY.sel
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#layout"&&(LY.sel!=null||LY.dsel!=null)&&!e.target.closest?.(".ly-pop input")){LY.sel=null;LY.dsel=null;renderLayout()}});
 // 박스 크기에 맞춰 이름 글자 크기·줄바꿈 (작은 설비 박스에서 글자가 겹치지 않게)
 const lyTw=t=>[...t].reduce((a,ch)=>a+(/[가-힣]/.test(ch)?1:0.58),0);
-function lyFit(nm,bw,base,min){let lines=[nm],fs=base;if(lyTw(nm)*fs>bw-6){const sp=nm.lastIndexOf(" ");if(sp>0)lines=[nm.slice(0,sp),nm.slice(sp+1)];fs=Math.max(min,Math.min(base,(bw-6)/Math.max(...lines.map(lyTw))))}return{lines,fs}}
-function lyLabel(b,pad,k){const bw=b.w*k,bh=b.h*k,cx=pad+(b.x+b.w/2)*k,cy=pad+(b.y+b.h/2)*k,nm=String(b.name||"");
-  const {lines,fs}=lyFit(nm,bw,13,9);
-  const showDim=bw>=96&&bh>=lines.length*fs+28,lh=fs*1.15,y0=cy-(lines.length-1)*lh/2-(showDim?7:0)+fs*0.35;
+function lyWrap(nm,maxU){const w=nm.replace(/([가-힣A-Za-z])(\d+)$/,"$1 $2").split(/\s+/).filter(Boolean);const L=[];let cur="";for(const t of w){const nx=cur?cur+" "+t:t;if(cur&&lyTw(nx)>maxU){L.push(cur);cur=t}else cur=nx}if(cur)L.push(cur);return L}
+function lyFit(nm,bw,base,min,fixed){const avail=bw-8;if(fixed){const lines=lyWrap(nm,avail/fixed);return{lines,fs:fixed}}
+  if(lyTw(nm)*base<=avail)return{lines:[nm],fs:base};for(let fs=base;fs>=min;fs-=0.5){const lines=lyWrap(nm,avail/fs);if(lines.length<=3&&Math.max(...lines.map(lyTw))*fs<=avail)return{lines,fs}}const lines=lyWrap(nm,avail/min);return{lines,fs:min}}
+// 설비 박스는 모두 같은 글자 크기 (가장 작은 박스에 맞춤)
+function lyEqFs(k,base,min){const eq=LY.boxes.filter(b=>b.cat==="eq");return eq.length?Math.min(...eq.map(b=>lyFit(String(b.name||""),b.w*k,base,min).fs)):base}
+function lyLabelCy(b,k,lines,fs,lh,dimH,dimW){const cy0=b.y+b.h/2;if(b.cat==="eq")return cy0;const hM=(lines.length*lh+dimH)/k,wM=Math.max(Math.max(...lines.map(lyTw))*fs,dimW)/k+0.2;
+  const eqs=LY.boxes.filter(e=>e.cat==="eq"&&e.x<b.x+b.w&&b.x<e.x+e.w&&e.y<b.y+b.h&&b.y<e.y+e.h);if(!eqs.length)return cy0;
+  const free=cy=>{const r={x:b.x+b.w/2-wM/2,y:cy-hM/2,w:wM,h:hM};return !eqs.some(e=>r.x<e.x+e.w&&e.x<r.x+r.w&&r.y<e.y+e.h&&e.y<r.y+r.h)};
+  const cands=[cy0];for(let d=0.25;d<b.h/2;d+=0.25){cands.push(cy0+d,cy0-d)}return cands.find(c=>c-hM/2>=b.y+0.05&&c+hM/2<=b.y+b.h-0.05&&free(c))??cy0}
+function lyLabel(b,pad,k,eqFs){const bw=b.w*k,bh=b.h*k,cx=pad+(b.x+b.w/2)*k,cy=pad+(b.y+b.h/2)*k,nm=String(b.name||"");
+  const {lines,fs}=lyFit(nm,bw,b.cat==="eq"?12:13,9,b.cat==="eq"?eqFs:0);
+  const showDim=bw>=96&&bh>=lines.length*fs+28,lh=fs*1.15,cyL=pad+lyLabelCy(b,k,lines,fs,lh,showDim?16:0,showDim?80:0)*k,y0=cyL-(lines.length-1)*lh/2-(showDim?7:0)+fs*0.35;
   return `<title>${esc(nm)} · ${r2(b.w)}×${r2(b.h)}m · ${(b.w*b.h).toFixed(1)}㎡</title>`+lines.map((t,i)=>`<text x="${cx}" y="${y0+i*lh}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="600" fill="currentColor">${esc(t)}</text>`).join("")+(showDim?`<text x="${cx}" y="${y0+(lines.length-1)*lh+15}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${r2(b.w)}×${r2(b.h)}m · ${(b.w*b.h).toFixed(1)}㎡</text>`:"")}
 function lySums(){const s={mfg:0,sub:0,etc:0,eq:0};LY.boxes.forEach(b=>s[b.cat]+=b.w*b.h);return s}
 function lySave(){const R=n=>Math.round(n*100)/100;LY.boxes.forEach(b=>{b.x=R(b.x);b.y=R(b.y);b.w=R(b.w);b.h=R(b.h)});(LY.doors||[]).forEach(d=>{if(d.pos!=null)d.pos=R(d.pos);d.w=R(d.w||1.2)});try{FOSAVED.__layout=JSON.stringify({boxes:LY.boxes,doors:LY.doors,eqSeen:LY.eqSeen,area:$("ly-area").value,w:$("ly-w").value})}catch(e){}save()}
@@ -1942,6 +1963,7 @@ let drag=null;
 function svgPt(e){const svg=$("ly-svg");const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 $("ly-stage").addEventListener("pointerdown",e=>{const dg=e.target.closest("[data-d]");
   if(dg){LY.dsel=+dg.dataset.d;LY.sel=null;drag={mode:"door",i:LY.dsel};$("ly-stage").setPointerCapture?.(e.pointerId);e.preventDefault();renderLayout();return}
+  const lk=e.target.closest("[data-lock]");if(lk){LY.sel=+lk.dataset.lock;LY.dsel=null;e.preventDefault();renderLayout();return}
   const rs=e.target.closest("[data-rs]"),g=e.target.closest("[data-i]");if(!g&&!rs){LY.sel=null;LY.dsel=null;renderLayout();return}
   const i=+(rs?rs.dataset.rs:g.dataset.i);LY.sel=i;LY.dsel=null;const p=svgPt(e);const b=LY.boxes[i];drag={i,mode:rs?"rs":"mv",sx:p.x,sy:p.y,ox:b.x,oy:b.y,ow:b.w,oh:b.h};
   $("ly-stage").setPointerCapture?.(e.pointerId);e.preventDefault();renderLayout()});
@@ -1960,7 +1982,15 @@ $("ly-add-door").onclick=()=>{LY.doors=LY.doors||[];const used=LY.doors.map(d=>d
 $("ly-sync-eq").onclick=()=>{LY.eqSeen=[];const n=syncEquip();renderLayout();if(!n)toast(pfData().some(r=>(r.name||"").trim())?"생산시설이 이미 배치도에 있어요":"위 생산시설 칸에서 '＋ 생산시설 추가'로 기계·설비를 넣어 주세요")};
 ["ly-dside","ly-dw","ly-dname"].forEach(id=>$(id).addEventListener("input",()=>{const d=LY.doors[LY.dsel];if(!d)return;d.side=$("ly-dside").value;d.w=Math.max(0.6,+$("ly-dw").value||d.w);d.name=$("ly-dname").value;lySave();renderLayout()}));
 $("ly-ddel").onclick=()=>{LY.doors.splice(LY.dsel,1);LY.dsel=null;lySave();renderLayout()};
+$("ly-lock").onclick=()=>{const b=LY.boxes[LY.sel];if(!b)return;b.lock=!b.lock;lySave();renderLayout();toast(b.lock?`「${b.name}」을 고정했어요 🔒`:`「${b.name}」 고정을 풀었어요`)};
+$("ly-lock-all").onclick=()=>{const rooms=LY.boxes.filter(x=>x.cat!=="eq");const all=rooms.every(x=>x.lock);rooms.forEach(x=>x.lock=!all);if(!all&&LY.sel!=null&&LY.boxes[LY.sel]?.cat!=="eq")LY.sel=null;lySave();renderLayout();toast(all?"공간 고정을 모두 풀었어요":"방·공간 박스를 모두 고정했어요 🔒 이제 설비만 움직여요")};
 $("ly-del").onclick=()=>{LY.boxes.splice(LY.sel,1);LY.sel=null;lySave();renderLayout()};
+$("ly-clear-eq").onclick=()=>{const n=LY.boxes.filter(b=>b.cat==="eq").length;if(!n){toast("지울 설비 박스가 없어요");return}
+  const back=LY.boxes.slice(),seen=(LY.eqSeen||[]).slice();LY.boxes.forEach(b=>{if(b.src==="equip"&&b.key&&!LY.eqSeen.includes(b.key))LY.eqSeen.push(b.key)});
+  LY.boxes=LY.boxes.filter(b=>b.cat!=="eq");if(LY.sel!=null&&!LY.boxes.includes(back[LY.sel]))LY.sel=null;else if(LY.sel!=null)LY.sel=LY.boxes.indexOf(back[LY.sel]);lySave();renderLayout();
+  toastUndo(`설비 박스 ${n}개를 지웠어요. 공간·출입문은 그대로예요`,()=>{LY.boxes=back;LY.eqSeen=seen;LY.sel=null;lySave();renderLayout()})};
+// 되돌리기 버튼이 붙은 안내 (6초)
+function toastUndo(msg,undo){toast(msg);const t=$("toast");const b=document.createElement("button");b.type="button";b.textContent="되돌리기";b.className="toast-undo";b.onclick=()=>{undo();toast("되돌렸어요")};t.appendChild(b);clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),6000)}
 $("ly-clear").onclick=()=>{LY.boxes=[];LY.doors=[];LY.eqSeen=[];LY.sel=null;LY.dsel=null;lySave();renderLayout()};
 $("ly-apply").onclick=()=>{const s=lySums();$("x-mfgarea").value=s.mfg?s.mfg.toFixed(1):"";$("x-subarea").value=s.sub?s.sub.toFixed(1):"";save();toast("제조시설·부대시설 면적을 신청서에 넣었어요")};
 async function layoutPng(){const {A,W,H}=lyDims();const k=Math.min(1400/W,1000/H),pad=60,head=110,foot=90;const cw=W*k+pad*2,ch=H*k+pad*2+head+foot;
@@ -1970,8 +2000,9 @@ async function layoutPng(){const {A,W,H}=lyDims();const k=Math.min(1400/W,1000/H
   const ox=pad,oy=pad+head;g.strokeStyle="#ddd";g.lineWidth=1;for(let x=0;x<=W;x++){g.beginPath();g.moveTo(ox+x*k,oy);g.lineTo(ox+x*k,oy+H*k);g.stroke()}for(let y=0;y<=H;y++){g.beginPath();g.moveTo(ox,oy+y*k);g.lineTo(ox+W*k,oy+y*k);g.stroke()}
   g.strokeStyle="#111";g.lineWidth=3;g.strokeRect(ox,oy,W*k,H*k);
   g.fillStyle="#444";g.font="18px sans-serif";g.fillText(`${W.toFixed(1)}m`,ox+W*k/2,oy-14);g.save();g.translate(ox-18,oy+H*k/2);g.rotate(-Math.PI/2);g.fillText(`${H.toFixed(1)}m`,0,0);g.restore();
+  const eqFsP=lyEqFs(k,18,12);
   for(const b of LY.boxes){const c=b.cat==="mfg"?"#2457d6":b.cat==="sub"?"#1d8a4e":b.cat==="eq"?EQ_C:"#8a8f99";g.fillStyle=c+"26";g.fillRect(ox+b.x*k,oy+b.y*k,b.w*k,b.h*k);g.strokeStyle=c;g.lineWidth=2.5;g.strokeRect(ox+b.x*k,oy+b.y*k,b.w*k,b.h*k);
-    {const {lines,fs}=lyFit(String(b.name||""),b.w*k,20,13),lh=fs*1.15,cx=ox+(b.x+b.w/2)*k,showDim=b.w*k>=150&&b.h*k>=lines.length*lh+34,y0=oy+(b.y+b.h/2)*k-(lines.length-1)*lh/2-(showDim?10:0)+fs*0.35;
+    {const {lines,fs}=lyFit(String(b.name||""),b.w*k,b.cat==="eq"?18:20,12,b.cat==="eq"?eqFsP:0),lh=fs*1.15,cx=ox+(b.x+b.w/2)*k,showDim=b.w*k>=150&&b.h*k>=lines.length*lh+34,y0=oy+lyLabelCy(b,k,lines,fs,lh,showDim?24:0,showDim?190:0)*k-(lines.length-1)*lh/2-(showDim?10:0)+fs*0.35;
     g.fillStyle="#111";g.font=`bold ${fs.toFixed(1)}px sans-serif`;lines.forEach((t,i)=>g.fillText(t,cx,y0+i*lh));if(showDim){g.font="16px sans-serif";g.fillStyle="#444";g.fillText(`${r2(b.w)}×${r2(b.h)}m (${(b.w*b.h).toFixed(1)}㎡)`,cx,y0+(lines.length-1)*lh+22)}}}
   for(const d of (LY.doors||[])){const G=doorGeo(d),X=p=>ox+p[0]*k,Y=p=>oy+p[1]*k;g.strokeStyle="#fff";g.lineWidth=9;g.beginPath();g.moveTo(X(G.a),Y(G.a));g.lineTo(X(G.b),Y(G.b));g.stroke();
     g.strokeStyle=DOOR_C;g.lineWidth=5;g.setLineDash([3,4]);g.beginPath();g.moveTo(X(G.a),Y(G.a));g.lineTo(X(G.b),Y(G.b));g.stroke();g.setLineDash([]);
