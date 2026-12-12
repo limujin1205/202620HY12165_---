@@ -193,10 +193,3 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 - 📁 홍보 전략·결과 기록: [`docs/promotion/`](docs/promotion/)
 
 > 도움이 되셨다면 ⭐ **Star**로 알려 주세요. 다음 업데이트의 힘이 됩니다.
-
----
-
-## 🧑‍💻 팀원용 빠른 시작 (For Team Members)
-
-- 깃허브 사용이 처음이신 팀원은 먼저 [GUIDE.md](./GUIDE.md)를 읽어주세요!
-- 파일 작성이나 업로드는 웹 브라우저에서 바로 작성하실 수 있습니다.
