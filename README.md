@@ -36,10 +36,10 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 
 | 이름 | 소속 학과 | 이메일 |
 | --- | --- | --- |
-| 이동구 | 기술혁신대학 | circlerm@hanyang.ac.kr |
-| 이어진 | 기술혁신대학 | leeeo@hanyang.ac.kr |
-| 김민정 | 기술혁신대학 | apricity57@hanyang.ac.kr |
-| 임유진 | 기술혁신대학 | kryyoujin@hanyang.ac.kr |
+| 이동구 ([@circlerm](https://github.com/circlerm)) | 기술혁신대학 | circlerm@hanyang.ac.kr |
+| 이어진 ([@LEEEOJ](https://github.com/LEEEOJ)) | 기술혁신대학 | leeeo@hanyang.ac.kr |
+| 김민정 ([@apricity57-del](https://github.com/apricity57-del)) | 기술혁신대학 | apricity57@hanyang.ac.kr |
+| 임유진 ([@limujin1205](https://github.com/limujin1205)) | 기술혁신대학 | kryyoujin@hanyang.ac.kr |
 
 ### 라이선스
 
