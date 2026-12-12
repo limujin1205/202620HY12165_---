@@ -186,21 +186,6 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 
 ---
 
-## 👥 팀원 소개
-
-| GitHub ID | 비고 |
-| :--- | :--- |
-| [@limujin1205](https://github.com/limujin1205) | 팀장 |
-| [@apricity57-del](https://github.com/apricity57-del) | 팀원 |
-| [@LEEEOJ](https://github.com/LEEEOJ) | 팀원 |
-| [@circlerm](https://github.com/circlerm) | 팀원 |
-
-- **과목**: 인간-인공지능 서비스 협업설계 (202620HY12165)
-- **라이선스**: MIT License — 영업 비밀 및 사내 기밀 정보 일체 배제
-- **피드백·문의**: [이슈](https://github.com/limujin1205/202620HY12165_---/issues)로 남겨 주세요. 써 보시고 불편한 점, 틀린 판정, 필요한 기능 모두 환영합니다.
-
----
-
 ## 📢 홍보 채널
 
 - 🎬 유튜브 쇼츠(30초 홍보영상): https://youtube.com/shorts/3XUi8kqBRu4?si=sLLUynKYgE5wrBan
