@@ -138,7 +138,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 | 테스트 | Playwright 회귀 테스트([`tests/`](tests/)) — 입력 검증·상충 정보·면적·배치도 저장 |
 | AI | Claude API + **Cloudflare Workers** 프록시(`src/ai-proxy/`) — API 키는 Worker 비밀값에만 저장, 허용한 페이지에서 온 요청만 처리 |
 | 데이터 | 공공 데이터(산업집적법·시행령, 관리기본계획, KSIC 제11차 해설서·연계표, 서울시 지식산업센터 현황)를 JSON/내장 데이터로 정리 |
-| 협업 | GitHub 이슈 기반 기록, 회의록은 팀 비공개 저장소에서 관리, `GUIDE.md`로 깃허브가 처음인 팀원 온보딩 |
+| 협업 | GitHub 이슈로 피드백·과업 관리, `GUIDE.md`로 깃허브가 처음인 팀원 온보딩 |
 
 ---
 
@@ -168,7 +168,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 ## 🗓 마일스톤 및 진행 현황 (Roadmap)
 
 - [x] **1단계: 깃허브 저장소 개설 및 협업 환경 구축**
-- [x] **2단계: 팀원 현업 문제점 도출 및 1차 아이디어 방향 결정** ([1차 회의록](https://github.com/limujin1205/202620HY12165-meetings))
+- [x] **2단계: 팀원 현업 문제점 도출 및 1차 아이디어 방향 결정**
 - [x] **3단계: 페르소나 정의 및 업무 프로세스 분석** (`docs/research/`, 고객여정지도·포지셔닝 맵)
 - [x] **4단계: 서비스 프로토타입/MVP 개발 및 배포** — v0.28, [체험 링크](https://limujin1205.github.io/202620HY12165_---/src/prototype/) 운영 중
 - [ ] **5단계: 사내 및 동종업계 홍보 활동 및 실사용자 피드백 수집** — 숏폼 영상·유튜브·블로그 업로드 완료, 피드백 수집 중
