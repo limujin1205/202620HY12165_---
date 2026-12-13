@@ -8,6 +8,7 @@ pip install playwright
 playwright install chromium
 python tests/test_v028_validation.py            # 기본: src/prototype/index.html
 python tests/test_v028_validation.py 경로/index.html
+python tests/test_v029_feedback.py             # v0.29 현직자 피드백 5건
 ```
 외부 CDN(JSZip·pdf.js)과 AI 서버는 막고 돌려요. 끝에 `N passed, 0 failed`가 나오면 통과예요.
 
@@ -23,6 +24,15 @@ python tests/test_v028_validation.py 경로/index.html
 | 배치도 | 새로고침 뒤 박스·출입문 복원, 치수 소수점 둘째 자리, 출입문이 없으면 출력 차단, 공간 모두 고정·🔒 표시·고정 박스 손잡이 숨김, 설비만 지우기·되돌리기, 박스 이름 지우기·빈 이름 안내 |
 | 생산시설 | 수량 숫자·단위 분리, 용량 단위 버튼·확인 권장, 주요 설비 자동 채움 |
 | 안정성 | 페이지 스크립트 오류 없음 |
+
+## 검사 항목 (`test_v029_feedback.py`, 28개)
+| 묶음 | 확인하는 것 |
+|---|---|
+| 주소 | 「부평구」「단원구」「화성」만 써도 시·도 인식, 서구·고성군은 후보 버튼, 중구는 서울 + 다른 지역 후보, 후보를 누르면 시·도가 붙음 |
+| 챗봇 표시 | 데스크톱·모바일 모두 버튼에 「AI 챗봇」 글씨 |
+| 업종 추천 | 장난감인형만든다·봉제인형·마스크팩·빵·옷·수제맥주·드론 → 맞는 업종 1순위 |
+| 생산품 | 업종 이름 자동 입력 없음, 업종 이름을 넣으면 확인 안내 |
+| 공정 칸 | 예시 단계 수만큼 칸, 추가·삭제·다시 그려도 유지 |
 
 ## 아직 자동화하지 않은 것
 - HWPX 파일을 한글/한컴오피스에서 실제로 열어 보는 검사 (수동 확인)
