@@ -12,7 +12,7 @@
 
 <br>
 
-<img src="https://img.shields.io/badge/version-v0.29-80d126?style=for-the-badge" alt="v0.29">
+<img src="https://img.shields.io/badge/version-v0.29.1-80d126?style=for-the-badge" alt="v0.29.1">
 <img src="https://img.shields.io/badge/license-MIT-062052?style=for-the-badge" alt="MIT License">
 <a href="https://github.com/limujin1205/202620HY12165_---/stargazers"><img src="https://img.shields.io/github/stars/limujin1205/202620HY12165_---?style=for-the-badge&color=80d126&logo=github" alt="GitHub stars"></a>
 
@@ -128,7 +128,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 | 2026-12-08 ~ 12-09 | **챗봇 「단지」·외부 전문가 검토 반영 (v0.27.1 ~ v0.28)** | 입주 뒤 민원 FAQ와 고양이 캐릭터 「단지」, 검토의견서([`docs/reviews/`](docs/reviews/)) 반영: 입력 검증·출력 잠금·상충 정보 확인·신청서 5개 탭, 회귀 테스트([`tests/`](tests/)), 설계 변경 이력([`docs/design/`](docs/design/)) |
 | 2026-12-09 | **배치도 편집·A4 서식 미리보기 (v0.28.1 ~ v0.28.13)** | 박스 옆 편집 팝업·📌 고정, 설비만 지우기·되돌리기, 생산시설 수량+단위와 개별 설비 박스 자동 배치, A4 쪽 단위 서식 미리보기, 서식 작성일 자동 입력, 관리기관 칸을 원본처럼 비움, 챗봇 글자 크기 고정 |
 | 2026-12-12 | **문서 정리** | MIT 라이선스 파일과 Acknowledgments(수업·저작자·라이선스) 추가, README를 최신 서비스(v0.28.13) 기준으로 개편 |
-| 2026-12-13 | **현직자 피드백 반영 (v0.29)** | 시·군·구만 써도 주소 인식, 챗봇 버튼에 「AI 챗봇」 표시, 생산공정도 칸 입력, 일상어 업종 추천(장난감 인형 등), 업종 이름이 생산품에 들어가던 문제 수정 |
+| 2026-12-13 | **현직자 피드백 반영 (v0.29 ~ v0.29.1)** | 시·군·구만 써도 주소 인식, 챗봇 버튼에 「AI 챗봇」 표시, 생산공정도 칸 입력, 일상어 업종 추천(장난감 인형 등), 업종 이름이 생산품에 들어가던 문제 수정, 상충 정보 해소 시 상단 경고 즉시 갱신(#14) |
 
 자세한 변경 내역은 [CHANGELOG](src/prototype/CHANGELOG.md)에서 확인할 수 있습니다.
 
@@ -140,7 +140,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 | :--- | :--- |
 | 앱 | **HTML/CSS/JavaScript 단일 파일**(`src/prototype/index.html`) — 설치·빌드 없이 브라우저에서 실행, GitHub Pages 배포 |
 | 문서 생성 | 브라우저에서 HWPX · xlsx · DOCX(일반 초안) · PNG 직접 생성(JSZip), 건축물대장 PDF는 pdf.js로 브라우저 안에서만 읽음 — 서버 저장 없음, 입력값은 사용자 브라우저에만 보관 |
-| 테스트 | Python + Playwright 회귀 테스트([`tests/test_v028_validation.py`](tests/test_v028_validation.py), [`tests/test_v029_feedback.py`](tests/test_v029_feedback.py)) — 입력 검증·출력 잠금·상충 정보·면적·배치도·생산시설 등 48개 검사 + 현직자 피드백 28개 검사 |
+| 테스트 | Python + Playwright 회귀 테스트([`tests/test_v028_validation.py`](tests/test_v028_validation.py), [`tests/test_v029_feedback.py`](tests/test_v029_feedback.py), [`tests/test_v0291_banner.py`](tests/test_v0291_banner.py)) — 입력 검증·출력 잠금·상충 정보·면적·배치도·생산시설 등 48개 + 현직자 피드백 28개 + 상충 정보 해소 시 상단 경고 즉시 갱신(#14) 8개 = 84개 검사 |
 | AI | Claude API + **Cloudflare Workers** 프록시(`src/ai-proxy/`) — API 키는 Worker 비밀값에만 저장, 허용한 페이지에서 온 요청만 처리 |
 | 데이터 | 공공 데이터(산업집적법·시행령, 관리기본계획, KSIC 제11차 해설서·연계표, 서울시 지식산업센터 현황)를 JSON/내장 데이터로 정리 |
 | 협업 | GitHub 이슈로 피드백·과업 관리, `GUIDE.md`로 깃허브가 처음인 팀원 온보딩 |
@@ -166,7 +166,7 @@ https://github.com/user-attachments/assets/cbd6fdf9-a86d-495c-93cf-99d97c9a4b9e
 │   ├── 📁 ai-proxy/             # GitHub Pages용 AI 프록시 (Cloudflare Workers)
 │   ├── 📁 hwpx-template/        # 공식 서식(HWPX) 템플릿과 만드는 스크립트
 │   └── 📁 ip-monitor/           # 후보 주제 실험물 (지식재산권 사후관리)
-├── 📁 tests/                    # 자동 회귀 테스트 (Playwright, 76개)
+├── 📁 tests/                    # 자동 회귀 테스트 (Playwright, 84개)
 └── 📄 index.html                # GitHub Pages 진입점 → src/prototype/
 ```
 

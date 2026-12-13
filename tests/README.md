@@ -9,6 +9,7 @@ playwright install chromium
 python tests/test_v028_validation.py            # 기본: src/prototype/index.html
 python tests/test_v028_validation.py 경로/index.html
 python tests/test_v029_feedback.py             # v0.29 현직자 피드백 5건
+python tests/test_v0291_banner.py              # v0.29.1 상단 경고 즉시 갱신 (#14)
 ```
 외부 CDN(JSZip·pdf.js)과 AI 서버는 막고 돌려요. 끝에 `N passed, 0 failed`가 나오면 통과예요.
 
@@ -33,6 +34,12 @@ python tests/test_v029_feedback.py             # v0.29 현직자 피드백 5건
 | 업종 추천 | 장난감인형만든다·봉제인형·마스크팩·빵·옷·수제맥주·드론 → 맞는 업종 1순위 |
 | 생산품 | 업종 이름 자동 입력 없음, 업종 이름을 넣으면 확인 안내 |
 | 공정 칸 | 예시 단계 수만큼 칸, 추가·삭제·다시 그려도 유지 |
+
+## 검사 항목 (`test_v0291_banner.py`, 8개) — 이슈 #14
+| 묶음 | 확인하는 것 |
+|---|---|
+| 고치기 | 소주 예시 면적 상충을 「부대시설에 더하기」로 고치면 상단 경고 즉시 사라짐, 최종 확인 통과, 새로고침 뒤에도 없음 |
+| 확인 체크 | 체크하면 즉시 사라지고 소제목 「모두 확인했어요」, 체크 풀면 다시 나옴 |
 
 ## 아직 자동화하지 않은 것
 - HWPX 파일을 한글/한컴오피스에서 실제로 열어 보는 검사 (수동 확인)
