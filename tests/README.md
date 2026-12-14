@@ -10,6 +10,9 @@ python tests/test_v028_validation.py            # 기본: src/prototype/index.ht
 python tests/test_v028_validation.py 경로/index.html
 python tests/test_v029_feedback.py             # v0.29 현직자 피드백 5건
 python tests/test_v0291_banner.py              # v0.29.1 상단 경고 즉시 갱신 (#14)
+python tests/test_v0292_layout_snap.py         # v0.29.2 배치도 설비 정렬
+python tests/test_v0293_hwpx_color.py 경로/index.html 경로/jszip.min.js   # v0.29.3 HWPX 회사명 글자색 (JSZip 필요: CDN이 막혀 있으면 로컬 파일 경로를 넘겨요)
+python tests/test_v0294_layout_pic.py 경로/index.html 경로/jszip.min.js    # v0.29.4 HWPX 배치도 그림 잘림
 ```
 외부 CDN(JSZip·pdf.js)과 AI 서버는 막고 돌려요. 끝에 `N passed, 0 failed`가 나오면 통과예요.
 
@@ -40,6 +43,22 @@ python tests/test_v0291_banner.py              # v0.29.1 상단 경고 즉시 �
 |---|---|
 | 고치기 | 소주 예시 면적 상충을 「부대시설에 더하기」로 고치면 상단 경고 즉시 사라짐, 최종 확인 통과, 새로고침 뒤에도 없음 |
 | 확인 체크 | 체크하면 즉시 사라지고 소제목 「모두 확인했어요」, 체크 풀면 다시 나옴 |
+
+## 검사 항목 (`test_v0292_layout_snap.py`, 7개)
+| 묶음 | 확인하는 것 |
+|---|---|
+| 설비 정렬 | 소주 예시에 연속식 증류기 2대 추가 → 상압 증류기 줄에서 8cm 어긋나게 놓아도 같은 줄로 붙음, 끄는 동안 정렬선 표시·놓으면 사라짐 |
+| 이동 단위 | 설비 0.25m, 공간(방) 0.5m |
+
+## 검사 항목 (`test_v0293_hwpx_color.py`, 4개)
+| 묶음 | 확인하는 것 |
+|---|---|
+| HWPX 글자색 | 소주 예시로 사업계획서·신청서 HWPX를 만들어 회사명이 들어간 모든 칸이 검정(#000000)인지 |
+
+## 검사 항목 (`test_v0294_layout_pic.py`, 3개)
+| 묶음 | 확인하는 것 |
+|---|---|
+| 배치도 그림 | 사업계획서 HWPX의 imgDim·imgClip이 실제 그림(px×75) 전체인지, 서식 속 크기 비율이 그림 비율과 같은지 |
 
 ## 아직 자동화하지 않은 것
 - HWPX 파일을 한글/한컴오피스에서 실제로 열어 보는 검사 (수동 확인)
